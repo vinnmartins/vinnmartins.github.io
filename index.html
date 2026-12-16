@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Vinicius Martins · Social media, estratégia de conteúdo, copy e roteiros</title>
+<meta name="description" content="Portfólio de Vinicius Martins, publicitário e estrategista de conteúdo. Contas grandes, com perfil de mais de 700 mil seguidores, em marketing médico, advocacia, cultura, entretenimento e impacto social. Social media, estratégia de conteúdo, copy, roteiros e vídeo. Disponibilidade imediata, remoto ou no Rio de Janeiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcf9;--paper:#fff;--ink:#1c2422;--muted:#68736f;--line:#e3ded2;--deep:#17352f;--deep2:#0f2924;--bronze:#a07c4f;--sage:#eef1ea;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:30;background:rgba(253,252,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.brand{text-decoration:none;line-height:1.15}.brand b{font-family:var(--font-serif);font-size:1.45rem;font-weight:600}
+.brand span{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 11px;border-radius:999px}
+nav a:hover{background:var(--sage)}
+.cta{background:var(--deep);color:#fff!important;padding:11px 18px!important}
+.lang{display:flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;font:inherit;font-weight:800;font-size:.78rem;padding:7px 10px;min-height:36px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.hero{padding:64px 0 44px}
+.hero-grid{display:block}
+.hero-grid>div:first-child{max-width:54rem}
+.kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:800;margin:0 0 18px}
+h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.9rem,6.2vw,5.2rem);line-height:.98;margin:0 0 22px}
+h1 em{font-style:italic;color:var(--deep)}
+.lede{font-size:1.13rem;color:var(--body);max-width:36rem;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;border:0;cursor:pointer;font-family:inherit}
+.btn-dark{background:var(--deep);color:#fff}.btn-line{border:1px solid var(--line-strong);background:transparent;color:var(--ink)}
+.hero-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0}
+.hero-tags li{border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;background:var(--paper)}
+.hero-tags li.avail{background:var(--deep);border-color:var(--deep);color:#fff}
+.featured{position:relative;margin-top:44px}
+.feat-viewport{overflow:hidden;padding:26px 0 32px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.feat-viewport:active{cursor:grabbing}
+.feat-track{display:flex;gap:18px;width:max-content;will-change:transform;transition:transform .65s var(--ease-out)}
+.feat-track.no-anim,.featured.dragging .feat-track{transition:none}
+.feat{flex:0 0 auto;width:min(78vw,380px);aspect-ratio:var(--ar,4/5);position:relative;display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 26px 50px rgba(23,53,47,.20),0 5px 16px rgba(23,53,47,.12);opacity:.45;transform:scale(.93) rotate(-1.4deg);transition:transform .65s var(--ease-out),opacity .65s ease,box-shadow .45s ease}
+.feat:nth-child(even){transform:scale(.93) rotate(1.4deg)}
+.feat.is-active{opacity:1;transform:scale(1) rotate(0deg);box-shadow:0 34px 64px rgba(23,53,47,.28),0 8px 20px rgba(23,53,47,.16)}
+.feat img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.feat:focus-visible{outline:3px solid var(--bronze);outline-offset:4px}
+.feat-btn{position:absolute;top:46%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--deep);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px rgba(23,53,47,.18)}
+.feat-btn:hover{background:#fff}
+.feat-btn.prev{left:2px}.feat-btn.next{right:2px}
+.feat-dots{display:flex;justify-content:center;gap:2px;margin-top:-8px}
+.feat-dots button{border:0;background:transparent;cursor:pointer;min-width:36px;min-height:36px;padding:0;display:grid;place-items:center}
+.feat-dots button span{display:block;width:18px;height:6px;border-radius:99px;background:var(--line-strong);transition:width .35s ease,background .35s ease}
+.feat-dots button[aria-current="true"] span{width:34px;background:var(--deep)}
+@media (min-width:901px){
+  .hero{padding:56px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:center}
+  .hero-grid>div:first-child{max-width:none}
+  .hero h1{font-size:clamp(3rem,4.7vw,4.35rem)}
+  .featured{margin:0}
+  .feat{width:auto;height:540px}
+  .stats{margin-top:44px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .hero-grid{gap:34px}
+  .feat{height:470px}
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px}
+.stat{padding:22px 18px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--font-serif);font-size:2.15rem;font-weight:600;display:block;line-height:1;color:var(--deep)}
+.stat span{font-size:.82rem;color:var(--muted);display:block;margin-top:6px;max-width:16rem}
+section{padding:72px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:8px}
+.sec-head h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.4rem);margin:0;line-height:1}
+.sec-head h2 em{font-style:italic;color:var(--deep)}
+.sec-note{color:var(--muted);max-width:27rem;font-size:.95rem;margin:0}
+.idx{display:grid;grid-template-columns:52px 1.2fr 1fr auto 28px;gap:14px;align-items:baseline;text-decoration:none;padding:17px 6px;border-bottom:1px solid var(--line);min-height:44px}
+.idx:hover{background:var(--paper)}
+.idx-n{color:var(--bronze);font-weight:800;font-size:.82rem}
+.idx-name{font-family:var(--font-serif);font-size:1.55rem;font-weight:600;line-height:1.05}
+.idx-spec,.idx-f{color:var(--muted);font-size:.9rem}.idx-a{color:var(--bronze)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
+.filters button{font:inherit;font-weight:700;font-size:.88rem;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.case{padding:52px 0 14px;border-bottom:1px solid var(--line)}
+.case[hidden]{display:none}
+.case-head{display:flex;gap:20px;align-items:flex-start}
+.num{font-family:var(--font-serif);font-style:italic;font-size:1.6rem;color:var(--bronze);line-height:1.2}
+.case-id{flex:1}.spec{margin:2px 0 4px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.case-id h3{font-family:var(--font-serif);font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1;margin:0}
+.handle{display:inline-block;margin-top:8px;color:var(--muted);text-decoration:none;font-weight:600;padding:6px 0}
+.follow{text-align:right}.follow b{font-family:var(--font-serif);font-size:1.9rem;font-weight:600;color:var(--deep);display:block;line-height:1}
+.follow span{font-size:.78rem;color:var(--muted)}
+.line{color:var(--body);max-width:46rem;margin:16px 0 22px 72px;font-size:1.02rem}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 26px 72px;border-top:1px solid var(--line)}
+.numb{padding:16px 16px 4px 0}
+.numb b{font-family:var(--font-serif);font-size:1.9rem;font-weight:600;color:var(--deep);display:block;line-height:1}
+.numb span{font-size:.8rem;color:var(--muted);display:block;margin-top:5px;max-width:15rem}
+.chips-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px 72px;padding:0}
+.chips-list li{border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:600;background:var(--paper)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;margin-left:72px}
+.posts.n1,.posts.n2{grid-template-columns:repeat(2,minmax(0,380px))}
+.post{text-decoration:none;display:block}
+.art{display:block;border-radius:14px;overflow:hidden;background:var(--cream);aspect-ratio:4/5}
+.posts.square .art{aspect-ratio:1}
+.art img{width:100%;height:100%;object-fit:contain}
+.pmeta{display:block;padding:12px 2px 0}
+.pform{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.ptitle{display:block;font-weight:700;line-height:1.35;margin:5px 0 4px}
+.pprop{display:block;font-size:.88rem;color:var(--muted);line-height:1.5}
+.pprop b{color:var(--deep);font-weight:800}
+.pmetrics{display:block;font-size:.86rem;color:var(--deep);margin-top:6px}
+.pgo{display:block;margin-top:6px;font-size:.86rem}
+.go{color:var(--deep);font-weight:700;white-space:nowrap}
+.press{display:grid;grid-template-columns:300px 1fr;gap:36px;margin:6px 0 30px 72px;background:var(--deep);color:#eef3ee;border-radius:24px;padding:34px;align-items:center}
+.press .pimg{border-radius:16px;overflow:hidden;aspect-ratio:9/16;max-height:460px;width:100%}
+.press .pimg img{width:100%;height:100%;object-fit:cover}
+.press .kicker{color:var(--bronze-light);margin-bottom:12px}
+.press h4{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.02;margin:0 0 14px}
+.press h4 em{font-style:italic}
+.press p{color:var(--sage-text);margin:0 0 14px;max-width:38rem}
+.press p b{color:#fff}
+.press .plinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.press .plinks a{border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:700;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+.press .plinks a:hover{background:rgba(255,255,255,.12)}
+.specs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin:26px 0 6px 72px}
+.spec-item{padding:20px 16px 8px 0;border-right:1px solid var(--line);margin-right:16px}
+.spec-item:last-child{border-right:0;margin-right:0}
+.spec-item b{font-family:var(--font-serif);font-size:1.35rem;font-weight:600;line-height:1.08;display:block;color:var(--deep);margin-bottom:8px}
+.spec-item p{margin:0;color:var(--muted);font-size:.88rem}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;margin-top:30px}
+.phone{border-radius:26px;overflow:hidden;background:#101613;aspect-ratio:9/16;position:relative;box-shadow:0 18px 44px rgba(23,53,47,.16)}
+.phone video,.phone>img{width:100%;height:100%;object-fit:cover;display:block}
+.phone video{cursor:pointer}
+.phone .reel-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 62%,rgba(0,0,0,.55))}
+.reel-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.92rem}
+.reel-play{align-self:center;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.reel-play svg{width:26px;height:26px;fill:var(--deep);margin-left:3px}
+.reel-cap{font-size:.86rem;line-height:1.4}
+.reel-cap b{display:block;font-size:.95rem}
+.reel-bar{height:3px;background:rgba(255,255,255,.35);border-radius:99px;margin-top:12px;overflow:hidden}
+.reel-bar i{display:block;height:100%;width:38%;background:#fff;border-radius:99px}
+.sound{position:absolute;left:12px;bottom:12px;z-index:3;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--deep);font:inherit;font-weight:800;font-size:.8rem;padding:10px 14px;min-height:40px;cursor:pointer}
+.vmeta{padding:12px 2px 0}
+.vmeta .pform{margin-bottom:4px}
+.vmeta h4{margin:0 0 4px;font-size:1rem;line-height:1.35}
+.vmeta p{margin:0;color:var(--muted);font-size:.88rem}
+.vmeta a{color:var(--deep);font-weight:700;text-decoration:none;font-size:.88rem;display:inline-block;margin-top:6px;padding:4px 0}
+.idgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;margin:24px 0 8px 72px}
+.idgrid figure{margin:0}
+.idgrid .art{aspect-ratio:4/3}
+.idgrid figcaption{padding:10px 2px 0;font-size:.88rem;color:var(--muted);font-weight:600}
+.logorow{display:flex;gap:14px;align-items:center;margin:18px 0 4px 72px}
+.logorow img{height:54px;width:auto;border-radius:12px}
+.method{background:var(--deep);color:#eef3ee;border-radius:28px;padding:52px;margin-top:72px}
+.method .kicker{color:var(--bronze-light)}
+.method h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.02;margin:0 0 14px;max-width:44rem}
+.method h2 em{font-style:italic}
+.method>p{color:var(--sage-text);max-width:42rem;margin:0 0 38px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.step{padding:24px 22px 6px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:22px}
+.step:last-child{border-right:0;margin-right:0}
+.step b{font-family:var(--font-serif);font-style:italic;font-size:1.5rem;color:var(--bronze-light);display:block;margin-bottom:10px}
+.step h3{margin:0 0 8px;font-size:1rem}.step p{margin:0;color:var(--sage-text);font-size:.92rem}
+.svc{display:grid;grid-template-columns:52px 1fr 1.2fr;gap:16px;align-items:baseline;padding:20px 6px;border-bottom:1px solid var(--line)}
+.svc b{color:var(--bronze);font-size:.82rem}
+.svc h3{font-family:var(--font-serif);font-size:1.6rem;font-weight:600;margin:0}
+.svc p{margin:0;color:var(--muted)}
+.tl{display:grid;grid-template-columns:190px 1fr 1.1fr;gap:18px;align-items:baseline;padding:20px 6px;border-bottom:1px solid var(--line)}
+.tl time{color:var(--bronze);font-weight:800;font-size:.86rem}
+.tl h3{font-family:var(--font-serif);font-size:1.5rem;font-weight:600;margin:0;line-height:1.1}
+.tl h3 span{color:var(--muted);font-size:1.15rem}
+.tl p{margin:0;color:var(--muted)}
+.brief-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:30px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;background:var(--paper)}
+.brief{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px}
+.brief h3{font-family:var(--font-serif);font-size:1.9rem;font-weight:600;margin:0 0 6px}
+.brief>p{color:var(--muted);margin:0 0 20px}
+.brief label{display:block;font-weight:800;font-size:.86rem;margin:18px 0 10px}
+.brief .chips{display:flex;flex-wrap:wrap;gap:8px}
+.brief .chip{font:inherit;font-weight:700;font-size:.88rem;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;cursor:pointer;color:var(--ink)}
+.brief .chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.brief textarea{width:100%;min-height:92px;border:1px solid var(--line-strong);border-radius:14px;padding:14px;font:inherit;resize:vertical;background:var(--bg)}
+.brief .btn{margin-top:20px;width:100%;justify-content:center}
+details{border-bottom:1px solid var(--line);padding:6px}
+summary{cursor:pointer;font-family:var(--font-serif);font-size:1.45rem;font-weight:600;padding:14px 0;min-height:44px}
+details p{color:var(--muted);margin:0 0 18px;max-width:44rem}
+.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;padding:64px 0 10px}
+.about img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2rem,4vw,3.1rem);line-height:1.02;margin:0 0 16px}
+.about h2 em{font-style:italic;color:var(--deep)}
+.about p{color:var(--body);max-width:40rem;margin:0 0 14px}
+.final{text-align:center;padding:84px 0 30px}
+.final h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1;margin:0 auto 18px;max-width:54rem}
+.final h2 em{font-style:italic;color:var(--deep)}
+.final p{color:var(--muted);margin:0 auto 30px;max-width:36rem}
+.final .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:0;max-width:46rem}
+@media (max-width:1020px){nav a:not(.cta){display:none}}
+@media (max-width:900px){
+  .hero{padding:40px 0 30px}
+  .featured{margin-top:30px}
+  .feat{border-radius:15px;box-shadow:0 18px 36px rgba(23,53,47,.20),0 4px 12px rgba(23,53,47,.12)}
+  .feat-btn{width:42px;height:42px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:22px}
+  .stat{padding:18px 14px}.stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat b{font-size:1.8rem}
+  section{padding-top:52px}
+  .sec-head{flex-direction:column;gap:8px}
+  .idx{grid-template-columns:36px 1fr 24px}.idx-f{display:none}.idx-spec{grid-column:2}
+  .idx-name{font-size:1.35rem}
+  .line,.posts,.nums,.chips-list,.press,.specs,.idgrid,.logorow{margin-left:0}
+  .posts{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .posts.n1,.posts.n2{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .press{grid-template-columns:1fr;padding:26px 22px}
+  .press .pimg{max-width:280px}
+  .specs{grid-template-columns:1fr}
+  .spec-item{border-right:0;border-bottom:1px solid var(--line);margin-right:0;padding:16px 0}
+  .videos{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .idgrid{grid-template-columns:1fr 1fr;gap:20px 14px}
+  .method{padding:34px 24px;border-radius:22px}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);margin-right:0;padding:20px 0}
+  .svc{grid-template-columns:36px 1fr}.svc p{grid-column:2}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .brief-wrap{grid-template-columns:1fr;gap:28px}
+  .about{grid-template-columns:1fr;gap:28px}.about img{max-width:320px}
+  .case-head{gap:12px}.follow b{font-size:1.35rem}
+  .brand span{display:none}.brand b{font-size:1.02rem;white-space:nowrap}.topbar{padding:.8rem 1rem;gap:.6rem}.topbar nav{gap:.5rem}.lang button{padding:.45rem .55rem;font-size:.78rem}.wa-btn{padding:.6rem .85rem;font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feat,.feat-track,.feat-dots button span{transition:none}}
+
+/* ===== Refinamento: tokens, tipografia, movimento e acabamento =====
+   Sistema consolidado (extract-design-system): um conjunto pequeno de
+   variáveis de cor, fonte, raio, sombra e easing reusado em todas as
+   seções e nos três idiomas. Movimento pela lógica do emil-design-eng:
+   ease-out forte, durações curtas, press feedback sutil, transições
+   interrompíveis e nada de transição genérica. */
+:root{
+  --line-strong:#c9c2b2;--body:#3d4844;--bronze-light:#c9a876;--sage-text:#c4d2c9;--cream:#f3f1ea;
+  --font-serif:"Cormorant Garamond",Georgia,serif;
+  --font-sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease:cubic-bezier(.25,.1,.25,1);
+  --dur-press:140ms;--dur-ui:220ms;--dur-move:560ms;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:28px;--r-pill:999px;
+  --shadow-card:0 14px 34px rgba(23,53,47,.14),0 3px 10px rgba(23,53,47,.08);
+  --shadow-float:0 26px 50px rgba(23,53,47,.20),0 5px 16px rgba(23,53,47,.12);
+  --shadow-float-active:0 34px 64px rgba(23,53,47,.28),0 8px 20px rgba(23,53,47,.16);
+  --img-outline:inset 0 0 0 1px rgba(0,0,0,.10);
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:1rem;text-wrap:pretty}
+p{text-wrap:pretty}
+h1,h2,h3,h4,.ptitle,summary,.idx-name,.svc h3,.tl h3{text-wrap:balance}
+h1{letter-spacing:-.015em;line-height:1}
+.sec-head h2,.case-id h3,.method h2,.about h2,.final h2,.press h4{letter-spacing:-.01em}
+.lede{line-height:1.6;max-width:37rem}
+.line{max-width:42rem;line-height:1.6}
+.about p,.method>p,.press p,details p{line-height:1.6}
+.kicker{letter-spacing:.16em}
+.spec,.pform{letter-spacing:.14em;font-size:.72rem}
+.brand span{letter-spacing:.18em;font-size:.72rem}
+.follow span{font-size:.8rem}
+.stat b,.numb b,.follow b,.idx-n,.tl time,.svc b,.num{font-variant-numeric:tabular-nums}
+::selection{background:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px;border-radius:4px}
+section[id],article[id]{scroll-margin-top:88px}
+
+/* Cabeçalho: sombra só depois de rolar, sem salto de layout */
+.top{transition:box-shadow var(--dur-ui) var(--ease),background-color var(--dur-ui) var(--ease)}
+.top.scrolled{box-shadow:0 10px 30px rgba(23,53,47,.10)}
+
+/* Entrada do hero: uma sequência curta e escalonada, só na abertura */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise-card{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero .kicker{animation:rise .7s var(--ease-out) both}
+.hero h1{animation:rise .8s var(--ease-out) .07s both}
+.hero .lede{animation:rise .8s var(--ease-out) .14s both}
+.hero-tags{animation:rise .8s var(--ease-out) .21s both}
+.hero-actions{animation:rise .8s var(--ease-out) .28s both}
+.featured{animation:rise-card .9s var(--ease-out) .18s both}
+.stats{animation:rise .8s var(--ease-out) .38s both}
+
+/* Press feedback e transições nomeadas em tudo que é tocável */
+.btn,.cta,nav a,.lang button,.filters button,.brief .chip,.sound,.press .plinks a{
+  transition:background-color var(--dur-ui) var(--ease),color var(--dur-ui) var(--ease),
+             border-color var(--dur-ui) var(--ease),transform var(--dur-press) var(--ease-out),
+             box-shadow var(--dur-ui) var(--ease)}
+.btn:active,.cta:active,.filters button:active,.brief .chip:active,.sound:active,.press .plinks a:active{transform:scale(.97)}
+.lang button:active{transform:scale(.96)}
+.lang button{min-height:40px}
+.feat-btn{width:48px;height:48px;transition:background-color var(--dur-ui) var(--ease),transform var(--dur-press) var(--ease-out),box-shadow var(--dur-ui) var(--ease)}
+.feat-btn:active{transform:translateY(-50%) scale(.94)}
+.feat-dots button{min-width:44px;min-height:44px}
+.feat-dots button span{width:34px;transform:scaleX(.53);transition:transform .4s var(--ease-out),background-color .3s var(--ease)}
+.feat-dots button[aria-current="true"] span{width:34px;transform:scaleX(1)}
+.handle{padding:10px 0}
+.vmeta a{padding:8px 0}
+.sound{min-height:44px}
+
+/* Hover só com ponteiro fino: toque não fica com estado preso */
+@media (hover:hover) and (pointer:fine){
+  .btn-dark:hover,.cta:hover{background:var(--deep2);transform:translateY(-1px);box-shadow:var(--shadow-card)}
+  .btn-line:hover{background:var(--sage)}
+  .filters button:hover,.brief .chip:hover{border-color:var(--bronze)}
+  .filters button[aria-pressed="true"]:hover,.brief .chip[aria-pressed="true"]:hover{background:var(--deep2)}
+  .lang button:hover{color:var(--ink)}
+  .feat-btn:hover{box-shadow:var(--shadow-float)}
+  .post:hover .art{transform:translateY(-4px);box-shadow:var(--shadow-card)}
+  .post:hover .art img{transform:scale(1.025)}
+  .post:hover .go{text-decoration:underline;text-underline-offset:3px}
+  .idx:hover .idx-a{transform:translateY(3px)}
+  .vcard:hover .phone{transform:translateY(-4px);box-shadow:var(--shadow-float)}
+  .handle:hover{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+}
+
+/* Artes: outline neutro sutil por cima da imagem, raio concêntrico */
+.art{position:relative;border-radius:var(--r-md);transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+.art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--img-outline);pointer-events:none}
+.art img{transition:transform .6s var(--ease-out)}
+.feat{border-radius:var(--r-lg);box-shadow:var(--shadow-float)}
+.feat.is-active{box-shadow:var(--shadow-float-active)}
+.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--img-outline);pointer-events:none}
+.phone{border-radius:var(--r-xl);transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+.about img{outline:1px solid rgba(0,0,0,.10);outline-offset:-1px}
+.press{border-radius:var(--r-xl)}
+.press .pimg{border-radius:var(--r-md)}
+.brief{border-radius:var(--r-xl);box-shadow:0 18px 44px rgba(23,53,47,.07)}
+.brief textarea{border-radius:var(--r-md);font-size:1rem;transition:border-color var(--dur-ui) var(--ease),box-shadow var(--dur-ui) var(--ease)}
+.brief textarea:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(23,53,47,.14)}
+.method{border-radius:var(--r-xl)}
+.idx{transition:background-color var(--dur-ui) var(--ease)}
+.idx-a{display:inline-block;transition:transform .35s var(--ease-out)}
+
+/* Carrossel: movimento um pouco mais curto e firme, arrasto sem brigar */
+.feat-track{transition:transform var(--dur-move) var(--ease-out)}
+.feat{transition:transform var(--dur-move) var(--ease-out),opacity .45s var(--ease),box-shadow .45s var(--ease)}
+.featured.dragging .feat{transition:none}
+
+/* FAQ: indicador que gira, abertura animada pelo script */
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-sans);font-size:1.3rem;font-weight:600;color:var(--bronze);flex:0 0 auto;transition:transform .3s var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+
+@media (max-width:900px){
+  .feat{border-radius:var(--r-lg)}
+  .feat-btn{width:44px;height:44px}
+  .lang button{min-height:38px;padding:7px 9px}
+  section[id],article[id]{scroll-margin-top:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .kicker,.hero h1,.hero .lede,.hero-tags,.hero-actions,.featured,.stats{animation:none}
+  .btn,.cta,nav a,.lang button,.filters button,.brief .chip,.sound,.press .plinks a,
+  .feat,.feat-track,.feat-dots button span,.art,.art img,.phone,.idx,.idx-a,summary::after,.top{transition:none}
+  .btn:active,.cta:active,.filters button:active,.brief .chip:active,.sound:active{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="#inicio"><b>Vinicius Martins</b><span data-i18n="brandsub">Social media · Conteúdo · Copy</span></a>
+  <nav aria-label="Navegação">
+    <a href="#cases" data-i18n="nav1">Cases</a><a href="#video" data-i18n="nav2">Vídeo</a><a href="#servicos" data-i18n="nav3">Serviços</a><a href="#trajetoria" data-i18n="nav4">Trajetória</a>
+    <span class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </span>
+    <a class="cta" href="https://wa.me/5521990075829?text=Ol%C3%A1%2C%20Vinicius!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</div></header>
+
+<main id="inicio" class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker" data-i18n="kicker">Social media · Estratégia de conteúdo · Copy e roteiros</p>
+        <h1 data-i18n-html="h1">Estratégia, conteúdo e <em>posicionamento.</em></h1>
+        <p class="lede" data-i18n="lede">Sou Vinicius Martins, publicitário e estrategista de mídias sociais. Desde 2020, gerencio contas grandes, incluindo perfil com mais de 700 mil seguidores, em nichos como marketing médico, advocacia, cultura, entretenimento e impacto social. Social media, estratégia de conteúdo, copy, roteiros e vídeo, do diagnóstico à publicação, com números públicos para mostrar o resultado.</p>
+        <ul class="hero-tags"><li data-i18n="tag1">Marketing médico</li><li data-i18n="tag2">Advocacia</li><li data-i18n="tag3">Cultura</li><li data-i18n="tag4">Entretenimento</li><li data-i18n="tag5">Impacto social</li><li class="avail" data-i18n="tagavail">Disponibilidade imediata · remoto ou Rio de Janeiro</li></ul>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#cases" data-i18n="herocta1">Ver os cases ↓</a>
+          <a class="btn btn-line" href="https://wa.me/5521990075829?text=Ol%C3%A1%2C%20Vinicius!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-i18n="herocta2">Conversar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="featured" aria-roledescription="carrossel" aria-label="Capas em destaque">
+        <div class="feat-viewport">
+          <div class="feat-track">
+            <a class="feat is-active" style="--ar:1080/1440" href="https://www.instagram.com/p/DVnzDh7EZe8/" target="_blank" rel="noopener"><img src="assets/post-emp-8m-esporte.jpg" alt="Capa do carrossel: Por que ainda é tão difícil respeitar mulheres no esporte?" draggable="false"></a>
+            <a class="feat" style="--ar:1080/1440" href="https://www.instagram.com/p/DXxHqakEQKY/" target="_blank" rel="noopener"><img src="assets/post-emp-dia-nacional-mulher.jpg" alt="Capa do carrossel: Onde estão as brasileiras?" loading="lazy" draggable="false"></a>
+            <a class="feat" style="--ar:1080/1350" href="https://www.instagram.com/p/Cs6HO-hpBuJ/" target="_blank" rel="noopener"><img src="assets/med-dralucianabogo-colo-pescoco-papada.jpg" alt="Capa do carrossel: Colo, pescoço e papada, como tratar?" loading="lazy" draggable="false"></a>
+            <a class="feat" style="--ar:1080/1319" href="https://www.instagram.com/p/DWRa2xiFf3M/" target="_blank" rel="noopener"><img src="assets/post-grav-memoria-24marco.jpg" alt="Capa do carrossel: Cultura também é arquivo e memória" loading="lazy" draggable="false"></a>
+            <a class="feat" style="--ar:1080/1350" href="https://www.instagram.com/p/DLBBOAUpaRE/" target="_blank" rel="noopener"><img src="assets/post-grav-mitos-rouanet.jpg" alt="Capa do carrossel: Mitos da Lei Rouanet" loading="lazy" draggable="false"></a>
+          </div>
+        </div>
+        <button class="feat-btn prev" type="button" aria-label="Capa anterior">←</button>
+        <button class="feat-btn next" type="button" aria-label="Próxima capa">→</button>
+        <div class="feat-dots" role="group" aria-label="Escolher capa">
+          <button type="button" aria-label="Ver capa 1 de 5" aria-current="true"><span></span></button>
+          <button type="button" aria-label="Ver capa 2 de 5" aria-current="false"><span></span></button>
+          <button type="button" aria-label="Ver capa 3 de 5" aria-current="false"><span></span></button>
+          <button type="button" aria-label="Ver capa 4 de 5" aria-current="false"><span></span></button>
+          <button type="button" aria-label="Ver capa 5 de 5" aria-current="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>700 mil+</b><span data-i18n="st1">seguidores no maior perfil gerenciado, entre mais de 60 contas atendidas</span></div>
+      <div class="stat"><b data-i18n="st2b">1,67 milhão</b><span data-i18n="st2">seguidores somados hoje nos 9 perfis médicos gerenciados na Agência Lente</span></div>
+      <div class="stat"><b>368</b><span data-i18n="st3">posts e reels publicados nos períodos de Empodera e Graviola</span></div>
+      <div class="stat"><b data-i18n="st4b">Imediata</b><span data-i18n="st4">disponibilidade para começar, remoto ou no Rio de Janeiro, desde 2020 na área</span></div>
+    </div>
+  </div>
+
+  <section aria-label="Índice de cases">
+    <div class="sec-head"><h2 data-i18n-html="idxh">Os <em>cases</em></h2>
+    <p class="sec-note" data-i18n="idxnote">Marketing médico, impacto social, cultura, entretenimento e energia. Em cada case, as peças reais, a proposta de cada tema e os números públicos do período.</p></div>
+    <a class="idx" href="#medico"><span class="idx-n">01</span><span class="idx-name" data-i18n="idx1n">Marketing médico</span><span class="idx-spec" data-i18n="idx1s">Agência Lente</span><span class="idx-f" data-i18n="idx1f">9 perfis gerenciados</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#jp-idea"><span class="idx-n">02</span><span class="idx-name">JP Idea</span><span class="idx-spec" data-i18n="idxjps">Projeto separado · Especialista de Mídias Digitais Pleno</span><span class="idx-f" data-i18n="idxjpf">5 contas atendidas</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#empodera"><span class="idx-n">03</span><span class="idx-name">ONG Empodera</span><span class="idx-spec" data-i18n="idx2s">Impacto social pelo esporte</span><span class="idx-f" data-i18n="idx2f">144 posts e reels</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#graviola"><span class="idx-n">04</span><span class="idx-name">Graviola Produções</span><span class="idx-spec" data-i18n="idx3s">Cultura e leis de incentivo</span><span class="idx-f" data-i18n="idx3f">224 posts e reels</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#solar"><span class="idx-n">05</span><span class="idx-name">SolarMarket</span><span class="idx-spec" data-i18n="idx4s">Energia solar · comunicação B2B</span><span class="idx-f" data-i18n="idx4f">11.159 seguidores hoje</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#video"><span class="idx-n">06</span><span class="idx-name" data-i18n="idx5n">Vídeo: captação e edição</span><span class="idx-spec" data-i18n="idx5s">Cobertura de eventos, depoimentos e reels</span><span class="idx-f" data-i18n="idx5f">9 vídeos para assistir no site</span><span class="idx-a">↓</span></a>
+    <a class="idx" href="#identidades"><span class="idx-n">07</span><span class="idx-name" data-i18n="idx6n">Identidades visuais</span><span class="idx-spec">Space Motors · Silas EV</span><span class="idx-f" data-i18n="idx6f">Logo e aplicações</span><span class="idx-a">↓</span></a>
+  </section>
+
+  <section id="cases" aria-label="Cases">
+    <div class="sec-head"><h2 data-i18n-html="casesh">Cases, <em>peça a peça</em></h2>
+    <p class="sec-note" data-i18n="casesnote">Todas as artes no mesmo tamanho, no formato original de cada peça. Embaixo de cada uma, o tema, a proposta e, quando públicos, os números.</p></div>
+
+    <article class="case" id="medico">
+      <header class="case-head"><span class="num">01</span><div class="case-id"><p class="spec">Agência Lente</p><h3>Marketing médico</h3><span class="handle">dermatologia · cirurgia vascular · pediatria</span></div><div class="follow"><b data-i18n="st2b">1,67 milhão</b><span data-i18n="followtotal">seguidores somados hoje</span></div></header>
+      <p class="line" data-i18n="medline">Na Agência Lente, perfis médicos do público A e AA no Brasil: posicionamento, pauta, temas, capas, carrosséis e copy, do briefing à publicação. Cada tema nasce de uma queixa e ocupa um lugar no funil: atrair, gerar consideração e conduzir à decisão, respeitando as regras da publicidade médica.</p>
+      <div class="nums"><div class="numb"><b>9</b><span>perfis médicos gerenciados na Agência Lente</span></div><div class="numb"><b>1.667.920</b><span>seguidores somados hoje nos 9 perfis</span></div><div class="numb"><b>759.130</b><span>seguidores no maior perfil gerenciado</span></div><div class="numb"><b>3</b><span>especialidades: dermatologia, cirurgia vascular e pediatria</span></div></div>
+      <div class="filters" role="group" aria-label="Filtrar por especialidade">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="fall">Todas</button>
+        <button type="button" data-filter="derm" aria-pressed="false" data-i18n="fderm">Dermatologia</button>
+        <button type="button" data-filter="vascular" aria-pressed="false" data-i18n="fvasc">Cirurgia vascular</button>
+        <button type="button" data-filter="pedia" aria-pressed="false" data-i18n="fpedia">Pediatria</button>
+      </div>
+      <article class="case med" id="med-leticia" data-cat="vascular"><header class="case-head"><span class="num">01</span><div class="case-id"><p class="spec">Cirurgia vascular</p><h3>Dra. Letícia Costa</h3><a class="handle" href="https://www.instagram.com/dra.leticiacosta/" target="_blank" rel="noopener">@dra.leticiacosta ↗</a></div><div class="follow"><b>231.041</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Queixas do dia a dia traduzidas em perguntas que a paciente já faz no consultório, com capa limpa e leitura imediata.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/Ct9UJQjL-hk/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-leticiacosta-escleroterapia.jpg" alt="Capa do post: Escleroterapia com espuma, serve para mim?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 26/06/2023</span><span class="ptitle">Escleroterapia com espuma: serve para mim?</span><span class="pprop"><b>Decisão no funil.</b> Tratamento nomeado com a pergunta de quem já decidiu tratar e quer saber se é o caso dela.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CnfaD8UJOFO/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-leticiacosta-prevenir-varizes.jpg" alt="Capa do post: Quer prevenir as varizes?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 16/01/2023</span><span class="ptitle">Quer prevenir as varizes?</span><span class="pprop"><b>Atração no funil.</b> Prevenção como porta de entrada para quem ainda não se vê como paciente.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/ClUEx2_pugr/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-leticiacosta-remedio.jpg" alt="Capa do post: Qual remédio para evitar varizes?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 23/11/2022</span><span class="ptitle">Qual remédio para evitar varizes?</span><span class="pprop"><b>Consideração no funil.</b> Objeção clássica de quem busca solução fácil, conduzida para a avaliação médica.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cs36y4pLwPF/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-leticiacosta-mitos.jpg" alt="Capa do post: 3 mitos que te contaram sobre as varizes" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 30/05/2023</span><span class="ptitle">3 mitos que te contaram sobre as varizes</span><span class="pprop"><b>Atração no funil.</b> Quebra de crenças que adiam o tratamento, com capa editorial de revista.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CofYYJ4r2cg/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-leticiacosta-safena-laser.jpg" alt="Capa do post: Qual a vantagem de tratar a safena com laser?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 10/02/2023</span><span class="ptitle">Qual a vantagem de tratar a safena com laser?</span><span class="pprop"><b>Consideração no funil.</b> Tecnologia sem corte para a paciente que teme cirurgia.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-nadine" data-cat="derm"><header class="case-head"><span class="num">02</span><div class="case-id"><p class="spec">Dermatologia · Brusque (SC)</p><h3>Dra. Nadine Vandresen</h3><a class="handle" href="https://www.instagram.com/dranadinevandresen/" target="_blank" rel="noopener">@dranadinevandresen ↗</a></div><div class="follow"><b>177.958</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Tecnologia e tratamentos faciais e corporais com estética premium, sem perder a explicação simples para a paciente.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/Cqp7MWsuyPN/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dranadinevandresen-flacidez.jpg" alt="Capa do post: Flacidez na pele, como recuperar a elasticidade?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 05/04/2023</span><span class="ptitle">Flacidez na pele: como recuperar a elasticidade?</span><span class="pprop"><b>Atração no funil.</b> Queixa estética nomeada na capa, sem linguagem sensacionalista.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cl3XcRoNWJT/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dranadinevandresen-dezembro-laranja.jpg" alt="Capa do post: Dezembro Laranja, prevenção ao câncer de pele" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 07/12/2022</span><span class="ptitle">Dezembro Laranja: prevenção ao câncer de pele</span><span class="pprop"><b>Atração no funil.</b> Sazonalidade com autoridade, a médica como referência em prevenção.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CllSdLYtBYc/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dranadinevandresen-gominhas-colageno.jpg" alt="Capa do post: Gominhas de colágeno dão o resultado que prometem?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 30/11/2022</span><span class="ptitle">Gominhas de colágeno dão o resultado que prometem?</span><span class="pprop"><b>Consideração no funil.</b> Diferencia o tratamento médico do produto de prateleira.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CkvNwI9L_T5/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dranadinevandresen-verao.jpg" alt="Capa do post: Definição desejada para o verão" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 09/11/2022</span><span class="ptitle">A definição desejada para o verão</span><span class="pprop"><b>Atração no funil.</b> Desejo com prazo, motivo para começar o tratamento agora.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CkdMMH3NtSR/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dranadinevandresen-morpheus.jpg" alt="Capa do post: Morpheus 3D para flacidez, rugas e gordura localizada" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 02/11/2022</span><span class="ptitle">Morpheus 3D: flacidez, rugas e gordura localizada</span><span class="pprop"><b>Decisão no funil.</b> Tecnologia nomeada e indicações claras para quem já comparou opções.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-claudia" data-cat="derm"><header class="case-head"><span class="num">03</span><div class="case-id"><p class="spec">Dermatologia</p><h3>Dra. Cláudia Sandri</h3><a class="handle" href="https://www.instagram.com/claudiasandridermato/" target="_blank" rel="noopener">@claudiasandridermato ↗</a></div><div class="follow"><b>129.850</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Envelhecimento da pele e tecnologias como o VZET, em capas editoriais que valorizam a assinatura da médica.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/CmbXJypN4jK/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-claudiasandridermato-maos.jpg" alt="Capa do post: Colágeno para a pele enrugada das mãos" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 21/12/2022</span><span class="ptitle">Colágeno para a pele enrugada das mãos</span><span class="pprop"><b>Atração no funil.</b> Queixa que entrega a idade e quase ninguém trata: as mãos.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Ce0s5LjBm55/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-claudiasandridermato-vzet-rosacea.jpg" alt="Capa do post: Quem tem rosácea pode tratar com VZET?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 15/06/2022</span><span class="ptitle">Quem tem rosácea pode tratar com VZET?</span><span class="pprop"><b>Consideração no funil.</b> Pergunta de segurança respondida antes da consulta.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CdqbnOvt8Pt/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-claudiasandridermato-vzet-duvidas.jpg" alt="Capa do post: Principais dúvidas sobre o VZET" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 17/05/2022</span><span class="ptitle">Principais dúvidas sobre o VZET</span><span class="pprop"><b>Consideração no funil.</b> Dúvidas frequentes reunidas para reduzir o atrito até o agendamento.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CdIog-Gth6C/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-claudiasandridermato-pescoco.jpg" alt="Capa do post: 4 tratamentos para a região do pescoço" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 04/05/2022</span><span class="ptitle">4 tratamentos para a região do pescoço</span><span class="pprop"><b>Consideração no funil.</b> Recorte específico com repertório técnico, sem virar catálogo.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-bogo" data-cat="derm"><header class="case-head"><span class="num">04</span><div class="case-id"><p class="spec">Dermatologia · Curitiba (PR)</p><h3>Dra. Luciana Bogo</h3><a class="handle" href="https://www.instagram.com/dralucianabogo/" target="_blank" rel="noopener">@dralucianabogo ↗</a></div><div class="follow"><b>72.189</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Carrosséis educativos sobre envelhecimento facial e corporal, com pergunta forte na capa e tratamentos explicados slide a slide.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/Cs6HO-hpBuJ/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianabogo-colo-pescoco-papada.jpg" alt="Capa do post: Colo, pescoço e papada, como tratar?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 31/05/2023</span><span class="ptitle">Colo, pescoço e papada: como tratar?</span><span class="pprop"><b>Atração no funil.</b> Três queixas em uma capa, para a paciente que se reconhece no espelho.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CsoFnRTJxIH/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianabogo-contorno-facial.jpg" alt="Capa do post: Contorno facial com ultrassom microfocado" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 24/05/2023</span><span class="ptitle">Quer melhorar o contorno facial?</span><span class="pprop"><b>Decisão no funil.</b> Queixa e tecnologia na mesma frase, direto ao ponto.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cp0FYwlhb9o/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianabogo-pescoco-amassado.jpg" alt="Capa do post: Como tratar o pescoço amassado?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 15/03/2023</span><span class="ptitle">Como tratar o pescoço amassado?</span><span class="pprop"><b>Atração no funil.</b> A queixa nomeada como a paciente fala, abrindo a conversa sobre tratamento.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CoZ71dutOXJ/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianabogo-rugas.jpg" alt="Capa do post: Rugas, qual dessas mais te incomoda?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 08/02/2023</span><span class="ptitle">Rugas: qual dessas mais te incomoda?</span><span class="pprop"><b>Atração no funil.</b> Pergunta de identificação que convida a comentar.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cl3XcE_txWu/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianabogo-sol-prevencao.jpg" alt="Capa do post: Curtir o sol com prevenção" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 07/12/2022</span><span class="ptitle">Curtir o sol é bom. Com prevenção, é melhor</span><span class="pprop"><b>Atração no funil.</b> Verão com prevenção, leveza na capa e autoridade no tema.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-faucz" data-cat="derm"><header class="case-head"><span class="num">05</span><div class="case-id"><p class="spec">Dermatologia</p><h3>Dra. Luciana Faucz</h3><a class="handle" href="https://www.instagram.com/dralucianafaucz/" target="_blank" rel="noopener">@dralucianafaucz ↗</a></div><div class="follow"><b>37.539</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Dúvidas frequentes sobre procedimentos, respondidas com capa de revista e texto direto.</p><div class="posts n2"><a class="post" href="https://www.instagram.com/p/Crvi_chtwp9/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianafaucz-colageno.jpg" alt="Capa do post: Qual o melhor colágeno para a flacidez da pele?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 02/05/2023</span><span class="ptitle">Qual o melhor colágeno para a flacidez?</span><span class="pprop"><b>Consideração no funil.</b> Compara caminhos e posiciona a médica como quem indica com critério.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CmZ3wxopsei/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dralucianafaucz-botox.jpg" alt="Capa do post: Botox, por que o seu não dura?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 20/12/2022</span><span class="ptitle">Botox: por que o seu não dura?</span><span class="pprop"><b>Consideração no funil.</b> Frustração conhecida de quem já fez Botox, explicada com clareza.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-maraisa" data-cat="vascular"><header class="case-head"><span class="num">06</span><div class="case-id"><p class="spec">Cirurgia vascular</p><h3>Dra. Maraisa Souza</h3><a class="handle" href="https://www.instagram.com/dra.maraisasouza/" target="_blank" rel="noopener">@dra.maraisasouza ↗</a></div><div class="follow"><b>36.572</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Sintomas que a paciente reconhece no espelho e nas pernas, transformados em pauta educativa e compartilhável.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/CtL15_oJuK1/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-maraisasouza-pernas-lindas.jpg" alt="Capa do post: Pernas lindas e saudáveis" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 07/06/2023</span><span class="ptitle">Pernas lindas e saudáveis</span><span class="pprop"><b>Atração no funil.</b> O desejo por trás da queixa, em capa editorial e aspiracional.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CsECienJgfJ/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-maraisasouza-lipedema.jpg" alt="Capa do post: Lipedema, qual o tratamento ideal?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 10/05/2023</span><span class="ptitle">Lipedema: qual o tratamento ideal?</span><span class="pprop"><b>Consideração no funil.</b> Dá nome à condição que muitas confundem com gordura comum.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CsnyzSupA7Z/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-maraisasouza-cansaco.jpg" alt="Capa do post: Cansaço nas pernas e nos pés?" loading="lazy"></span><span class="pmeta"><span class="pform">Carrossel · 24/05/2023</span><span class="ptitle">Cansaço nas pernas e nos pés?</span><span class="pprop"><b>Atração no funil.</b> Sintoma do dia a dia ligado à causa vascular.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/CuCIzCVN-Rf/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-maraisasouza-varizes-grossas.jpg" alt="Capa do post: Procura-se quem queira tratar varizes grossas" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 28/06/2023</span><span class="ptitle">Procura-se quem queira tratar varizes grossas</span><span class="pprop"><b>Decisão no funil.</b> Chamada direta para quem já reconhece a queixa.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cj5-hChNSTe/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-maraisasouza-varizes-bicicleta.jpg" alt="Capa do post: Decida hoje não sofrer mais com as varizes" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 19/10/2022</span><span class="ptitle">Decida hoje não sofrer mais com as varizes</span><span class="pprop"><b>Atração no funil.</b> Estilo de vida e liberdade, sem estética de doença.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-raquel" data-cat="vascular"><header class="case-head"><span class="num">07</span><div class="case-id"><p class="spec">Cirurgia vascular</p><h3>Dra. Raquel Peixoto</h3><a class="handle" href="https://www.instagram.com/dra.raquelpeixoto/" target="_blank" rel="noopener">@dra.raquelpeixoto ↗</a></div><div class="follow"><b>50.764</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Copy a partir da fala real da paciente, para gerar identificação e comentários. Conta high ticket na Agência Lente.</p><div class="posts n1"><a class="post" href="https://www.instagram.com/p/CXOqpiPNaoP/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-dra-raquelpeixoto-pernas.jpg" alt="Capa do post: Doutora, minhas pernas estão muito feias" loading="lazy"></span><span class="pmeta"><span class="pform">Post com texto · 08/12/2021</span><span class="ptitle">Doutora, minhas pernas estão muito feias</span><span class="pprop"><b>Atração no funil.</b> A fala real da paciente na capa, identificação que gera conversa.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-suelen" data-cat="derm"><header class="case-head"><span class="num">08</span><div class="case-id"><p class="spec">Dermatologia · conta high ticket</p><h3>Dra. Suelen Matos</h3><a class="handle" href="https://www.instagram.com/drasuelendermato/" target="_blank" rel="noopener">@drasuelendermato ↗</a></div><div class="follow"><b>172.877</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Gestão de conta médica high ticket, com posicionamento premium para o público A e AA e linha de tricologia e terapia capilar. Artes estáticas, sem o rosto da médica.</p><div class="posts"><a class="post" href="https://www.instagram.com/p/CcgdFi8uhfG/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-drasuelendermato-caspa.jpg" alt="Arte do post: Caspa ou dermatite seborreica?" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 18/04/2022</span><span class="ptitle">Caspa ou dermatite seborreica?</span><span class="pprop"><b>Atração no funil.</b> Queixa do couro cabeludo tratada como tema médico, não como dica de beleza.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Ccydad2Fibw/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-drasuelendermato-cuidados-fios.jpg" alt="Arte do post: Cuidados diários com os fios" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 25/04/2022</span><span class="ptitle">Cuidados diários com os fios</span><span class="pprop"><b>Atração no funil.</b> Rotina e ritual de cuidado para a paciente que valoriza protocolo.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/Cb8DCGyF6cd/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-drasuelendermato-terapia-capilar.jpg" alt="Arte do post: 3 benefícios da terapia capilar" loading="lazy"></span><span class="pmeta"><span class="pform">Post · 04/04/2022</span><span class="ptitle">3 benefícios da terapia capilar</span><span class="pprop"><b>Consideração no funil.</b> Benefícios enumerados para quem compara onde tratar.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article><article class="case med" id="med-pediatra" data-cat="pedia"><header class="case-head"><span class="num">09</span><div class="case-id"><p class="spec">Pediatria</p><h3>Pediatra Mãe</h3><a class="handle" href="https://www.instagram.com/pediatramae/" target="_blank" rel="noopener">@pediatramae ↗</a></div><div class="follow"><b>759.130</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Reels com tema e capa pensados para mães de recém-nascidos: visita ao recém-nascido, pomada para o bebê, banhos e como vestir no verão.</p><div class="posts n1"><a class="post" href="https://www.instagram.com/reel/CYb3coDBkBq/" target="_blank" rel="noopener"><span class="art"><img src="assets/med-pediatramae-verao.jpg" alt="Capa do reel: Como vestir o recém-nascido no verão" loading="lazy"></span><span class="pmeta"><span class="pform">Reel · 07/01/2022</span><span class="ptitle">Como vestir o recém-nascido no verão</span><span class="pprop"><b>Atração no funil.</b> Dúvida prática de mãe de recém-nascido, em formato salvável e compartilhável.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a></div></article>
+      <div class="specs" aria-label="Outras especialidades atendidas">
+        <div class="spec-item"><b data-i18n="sp1t">Cirurgia bariátrica</b><p data-i18n="sp1p">Temas de decisão e de jornada, para um paciente que pesquisa muito antes de escolher.</p></div>
+        <div class="spec-item"><b data-i18n="sp2t">Cirurgia plástica</b><p data-i18n="sp2p">Desejo e autoestima com critério, sem promessa de resultado.</p></div>
+        <div class="spec-item"><b data-i18n="sp3t">Dermatologia do couro cabeludo</b><p data-i18n="sp3p">Tricologia e terapia capilar como especialidade médica.</p></div>
+        <div class="spec-item"><b data-i18n="sp4t">Oftalmologia</b><p data-i18n="sp4p">Queixas da visão traduzidas em pauta educativa.</p></div>
+        <div class="spec-item"><b data-i18n="sp5t">Clínica</b><p data-i18n="sp5p">Presença digital consistente, à altura do espaço e do paciente.</p></div>
+      </div>
+    </article>
+
+
+    <article class="case" id="jp-idea">
+      <header class="case-head"><span class="num">02</span><div class="case-id"><p class="spec" data-i18n="jpspec">Projeto separado · 6 meses</p><h3>JP Idea</h3><span class="handle" data-i18n="jprole">Especialista de Mídias Digitais Pleno</span></div><div class="follow"><b>5</b><span data-i18n="jpaccounts">contas atendidas</span></div></header>
+      <p class="line" data-i18n="jpline">Trabalho separado da Agência Lente, como consta no currículo: na JP Idea, atendi 5 contas com copy e roteiros em português e inglês, incluindo a MedStation, clínica nos Estados Unidos voltada ao brasileiro no exterior.</p>
+      <div class="nums"><div class="numb"><b>5</b><span>contas atendidas no projeto</span></div><div class="numb"><b>PT/EN</b><span>copy e roteiros em português e inglês</span></div><div class="numb"><b>6 meses</b><span>de atuação na JP Idea</span></div><div class="numb"><b>14.983</b><span>seguidores hoje na MedStation</span></div></div>
+      <article class="case" id="med-medstation"><header class="case-head"><span class="num">01</span><div class="case-id"><p class="spec">Clínica · Flórida, Estados Unidos</p><h3>MedStation</h3><a class="handle" href="https://www.instagram.com/medstationoficial/" target="_blank" rel="noopener">@medstationoficial ↗</a></div><div class="follow"><b>14.983</b><span data-i18n="followtoday">seguidores hoje</span></div></header><p class="line">Clínica voltada ao brasileiro no exterior, com unidades na Flórida e atendimento online em 3 idiomas: consultas, exames e estética comunicados para quem vive fora do Brasil e precisa de cuidado na própria língua.</p><div class="posts n1"><a class="post" href="https://www.instagram.com/medstationoficial/" target="_blank" rel="noopener"><span class="art" style="background:#d9232e"><img src="assets/medstation-perfil.jpg" alt="Identidade da MedStation no perfil do Instagram" loading="lazy"></span><span class="pmeta"><span class="pform">Perfil gerenciado · Estados Unidos</span><span class="ptitle">@medstationoficial</span><span class="pprop"><b>Marketing médico internacional.</b> Conteúdo em português e inglês para uma clínica na Flórida, falando com a comunidade brasileira nos Estados Unidos.</span><span class="pgo"><span class="go">Ver o perfil no Instagram ↗</span></span></span></a></div></article>
+    </article>
+
+    <article class="case" id="empodera">
+      <header class="case-head"><span class="num">03</span><div class="case-id"><p class="spec">Impacto social · jul/2025 a jun/2026</p><h3>ONG Empodera</h3><a class="handle" href="https://www.instagram.com/ongempodera/" target="_blank" rel="noopener">@ongempodera ↗</a></div><div class="follow"><b>8.644</b><span data-i18n="followtoday">seguidores hoje</span></div></header>
+      <p class="line" data-i18n="empline">Estratégia, copy, roteiros e audiovisual para os projetos da Empodera, organização que usa o esporte para promover os direitos de meninas e mulheres. Comunicação de projeto social com o mesmo rigor de uma marca: pauta por território, depoimento com roteiro e dado de impacto virando argumento.</p>
+      <div class="nums"><div class="numb"><b>144</b><span>posts e reels publicados no período</span></div><div class="numb"><b>17.091</b><span>curtidas públicas somadas</span></div><div class="numb"><b>912</b><span>comentários somados</span></div><div class="numb"><b>5</b><span>projetos comunicados no período</span></div></div>
+      <ul class="chips-list"><li>Pretas em Campo</li><li>Futuros Seguros</li><li>UVLO</li><li>Elas na Liderança</li><li>Além do Campo</li></ul>
+      <div class="press">
+        <div class="pimg"><img src="assets/post-emp-globo.jpg" alt="Frame do reel do Pretas em Campo no Globo Comunidade" loading="lazy"></div>
+        <div>
+          <p class="kicker" data-i18n="pressk">Imprensa e reconhecimento</p>
+          <h4 data-i18n-html="pressh">Pretas em Campo no <em>Globo Comunidade</em></h4>
+          <p data-i18n-html="pressp1">O projeto foi matéria do <b>Globo Comunidade, no G1 e na TV Globo</b>, contando como cerca de 130 meninas de Santa Cruz, Pedra de Guaratiba e Ilha do Governador aprendem futebol, liderança, autoestima e direitos. O reel que comunicou a matéria somou <b>667 curtidas e 38 comentários</b>, o maior desempenho da seleção.</p>
+          <p data-i18n-html="pressp2">A Empodera também está na coordenação do <b>Equal Play Effect Brazil</b>, iniciativa da <b>FIFA Women's Football com a Common Goal</b> rumo à Copa do Mundo Feminina da FIFA 2027, reunindo 15 organizações de futebol pelo bem em todo o Brasil.</p>
+          <div class="plinks">
+            <a href="https://www.instagram.com/reel/DZkntFqxdO6/" target="_blank" rel="noopener" data-i18n="pressl1">Ver o reel da matéria ↗</a>
+            <a href="https://www.common-goal.org/post/equal-play-effect-brazil-launches-ahead-of-fifa-women-s-world-cup-2027" target="_blank" rel="noopener" data-i18n="pressl2">Equal Play Effect Brazil ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="line" data-i18n-html="empdetail"><b>Futuros Seguros:</b> 21 posts e 3.113 curtidas. <b>Pretas em Campo:</b> 17 posts e 2.964 curtidas no recorte levantado. Números públicos dos posts do período, verificados em dezembro de 2026, sem visualizações ou contas alcançadas, que não são públicas.</p>
+      <div class="posts"><a class="post" href="https://www.instagram.com/p/DVnzDh7EZe8/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-8m-esporte.jpg" alt="Capa do carrossel da Empodera: Por que ainda é tão difícil respeitar mulheres no esporte?" loading="lazy"></span><span class="pmeta"><span class="pform">Empodera · Carrossel · 08/03/2026</span><span class="ptitle">Por que ainda é tão difícil respeitar mulheres no esporte?</span><span class="pprop">Carrossel de 8 de março com pergunta direta na capa: mulheres que ganham, apitam e quebram recordes, e ainda assim são questionadas. Data de mobilização tratada como pauta, não como homenagem vazia.</span><span class="pmetrics"><b>135</b> curtidas</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DXxHqakEQKY/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-dia-nacional-mulher.jpg" alt="Capa do carrossel da Empodera: Onde estão as brasileiras?" loading="lazy"></span><span class="pmeta"><span class="pform">Empodera · Carrossel · 30/04/2026</span><span class="ptitle">Onde estão as brasileiras?</span><span class="pprop">Dia Nacional da Mulher com dados: esporte, política e mercado de trabalho na mesma leitura, com fontes citadas na legenda e a sub-representação como fio do carrossel.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/reel/DZkntFqxdO6/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-globo.jpg" alt="Capa do reel do Pretas em Campo no Globo Comunidade" loading="lazy"></span><span class="pmeta"><span class="pform">Pretas em Campo · Reel · 14/06/2026</span><span class="ptitle">Pretas em Campo no Globo Comunidade</span><span class="pprop">Reel sobre a matéria do Globo Comunidade com Jane Moura, Kathely Martins e as alunas do projeto.</span><span class="pmetrics"><b>667</b> curtidas · <b>38</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/reel/DZU5XvCIc7F/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-equal.jpg" alt="Capa do reel do Equal Play Effect Brasil" loading="lazy"></span><span class="pmeta"><span class="pform">Equal Play Effect · Reel · 08/06/2026</span><span class="ptitle">Equal Play Effect Brasil, rumo à Copa Feminina 2027</span><span class="pprop">Lançamento da iniciativa no Brasil, em collab com a Common Goal, ligada à Copa do Mundo Feminina da FIFA 2027.</span><span class="pmetrics"><b>397</b> curtidas · <b>31</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DZpS_oeES4D/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-fs-conclusao.jpg" alt="Capa do carrossel de conclusão de turmas do Futuros Seguros" loading="lazy"></span><span class="pmeta"><span class="pform">Futuros Seguros · Carrossel · 16/06/2026</span><span class="ptitle">Conclusão de turmas do Futuros Seguros</span><span class="pprop">Encerramento de ciclo com as jovens mães do projeto, em registro de conquista e pertencimento.</span><span class="pmetrics"><b>400</b> curtidas · <b>11</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/reel/DOJXY-TkV0v/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-emp-kathely.jpg" alt="Capa do reel da Kathely, de aluna a professora do Pretas em Campo" loading="lazy"></span><span class="pmeta"><span class="pform">Pretas em Campo · Reel · 03/09/2025</span><span class="ptitle">Kathely: de aluna a professora</span><span class="pprop">A história de quem foi aluna da Empodera e virou professora do projeto. A peça mais comentada desta seleção.</span><span class="pmetrics"><b>307</b> curtidas · <b>87</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><div class="post"><span class="art"><img src="assets/art-emp-investimento.jpg" alt="Arte da Empodera: cada US$ 1 investido no esporte feminino gera US$ 7,29 em valor" loading="lazy"></span><span class="pmeta"><span class="pform">Empodera · Arte de impacto</span><span class="ptitle">Investir no esporte feminino gera valor</span><span class="pprop">Dado de pesquisa traduzido em argumento para marcas e patrocinadores, com fonte citada na peça.</span><span class="pmetrics">Fonte na peça: Relatório Women's Sport Trust</span></span></div><div class="post"><span class="art"><img src="assets/art-emp-nenhuma.jpg" alt="Arte da Empodera: nenhuma menina fica para trás" loading="lazy"></span><span class="pmeta"><span class="pform">Empodera · Arte de captação</span><span class="ptitle">Nenhuma menina fica para trás</span><span class="pprop">Peça de doação com a promessa do projeto em uma frase, feita para converter apoio em recurso.</span></span></div></div>
+    </article>
+
+    <article class="case" id="graviola">
+      <header class="case-head"><span class="num">04</span><div class="case-id"><p class="spec">Cultura · set/2024 a jun/2026</p><h3>Graviola Produções</h3><a class="handle" href="https://www.instagram.com/graviolaproducoes/" target="_blank" rel="noopener">@graviolaproducoes ↗</a></div><div class="follow"><b>3.087</b><span data-i18n="followtoday">seguidores hoje</span></div></header>
+      <p class="line" data-i18n="gravline">Planejamento editorial e presença digital de uma produtora cultural com 15 anos de estrada e projetos viabilizados por leis de incentivo. A pauta mistura bastidor, território e dado de pesquisa, sempre falando do projeto antes de mostrar a foto do evento.</p>
+      <div class="nums"><div class="numb"><b>224</b><span>posts e reels publicados no período</span></div><div class="numb"><b>10.121</b><span>curtidas públicas somadas</span></div><div class="numb"><b>1.025</b><span>comentários somados</span></div><div class="numb"><b>1.220</b><span>curtidas no reel mais forte do período</span></div></div>
+      <ul class="chips-list"><li>Guardiões da Natureza</li><li>Vivências Musicais</li><li>Dança e Tecnologia</li><li>Chatô e os Diários Associados</li><li>Natal de Caxias</li></ul>
+      <div class="press">
+        <div class="pimg"><img src="assets/post-grav-guardioes-legado.jpg" alt="Frame do reel de encerramento do Guardiões da Natureza" loading="lazy"></div>
+        <div>
+          <p class="kicker" data-i18n="gravk">Resultados do projeto</p>
+          <h4 data-i18n-html="gravh">Guardiões da Natureza, <em>em números</em></h4>
+          <p data-i18n-html="gravp1">Em agosto de 2025, o projeto percorreu <b>4 cidades do Pará</b> (Marabá, Parauapebas, Belém e Ananindeua) com oficinas e apresentações gratuitas em teatros, praças e escolas públicas. O reel de encerramento resume o resultado: <b>mais de 3.000 pessoas alcançadas, 1.801 estudantes</b> atendidos e compensação de carbono.</p>
+          <p data-i18n-html="gravp2">Apresentado pelo <b>Ministério da Cultura e pelo Instituto Cultural Vale</b>, via Lei Federal de Incentivo à Cultura, com patrocínio do Itaú Unibanco. No Vivências Musicais, a edição de 2025 reuniu <b>40 participantes com deficiência e 30 encontros</b> com a APAE Niterói.</p>
+          <div class="plinks">
+            <a href="https://www.instagram.com/reel/DO9U0HMjyYP/" target="_blank" rel="noopener" data-i18n="gravl1">Ver o reel de resultados ↗</a>
+            <a href="https://graviolaproducoes.com.br/2025/projetos/guardioes-da-natureza-2/" target="_blank" rel="noopener" data-i18n="gravl2">Página do projeto ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="posts"><a class="post" href="https://www.instagram.com/p/DWRa2xiFf3M/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-grav-memoria-24marco.jpg" alt="Capa do carrossel da Graviola: Cultura também é arquivo e memória" loading="lazy"></span><span class="pmeta"><span class="pform">Graviola · Carrossel · 24/03/2026</span><span class="ptitle">Cultura também é arquivo e memória</span><span class="pprop">24 de março, Dia pelo Direito à Verdade: a cultura como compromisso com a memória, ligando cinema, carnaval e o direito de contar a própria história.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DLBBOAUpaRE/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-grav-mitos-rouanet.jpg" alt="Capa do carrossel da Graviola: Mitos da Lei Rouanet" loading="lazy"></span><span class="pmeta"><span class="pform">Graviola · Carrossel · 17/06/2025</span><span class="ptitle">Mitos da Lei Rouanet</span><span class="pprop">Dados contra o senso comum: quem mais captou recursos em 2024 foram instituições sem fins lucrativos, e o carrossel separa valor aprovado de valor captado para qualificar o debate.</span><span class="pmetrics"><b>28</b> curtidas · <b>4</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/reel/DNs4zjwWrCP/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-grav-guardioes-convite.jpg" alt="Capa do reel de convite do Guardiões da Natureza no Pará" loading="lazy"></span><span class="pmeta"><span class="pform">Guardiões da Natureza · Reel · 23/08/2025</span><span class="ptitle">Convite: Guardiões da Natureza no Pará</span><span class="pprop">Reel de convite para as atividades do projeto. O post mais curtido da conta em todo o período.</span><span class="pmetrics"><b>1.220</b> curtidas · <b>15</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/reel/DO9U0HMjyYP/" target="_blank" rel="noopener"><span class="art"><img src="assets/post-grav-guardioes-legado.jpg" alt="Capa do reel de encerramento do Guardiões da Natureza" loading="lazy"></span><span class="pmeta"><span class="pform">Guardiões da Natureza · Reel · 23/09/2025</span><span class="ptitle">Encerramento e legado do Guardiões</span><span class="pprop">O reel de resultados do projeto: 4 cidades do Pará, mais de 3.000 pessoas alcançadas, 1.801 estudantes e compensação de carbono.</span><span class="pmetrics"><b>188</b> curtidas · <b>17</b> comentários</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DMLWyeZJ3mg/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-grav-vivencias-2025.jpg" alt="Arte do Vivências Musicais 2025: música que transforma" loading="lazy"></span><span class="pmeta"><span class="pform">Vivências Musicais · Arte · 16/07/2025</span><span class="ptitle">Vivências Musicais 2025: música que transforma</span><span class="pprop">40 jovens e adultos com deficiência na edição com a APAE Niterói, somando 30 encontros de música.</span><span class="pmetrics"><b>40</b> participantes · <b>30</b> encontros</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DJC6owwJ02E/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-grav-vivencias-5edicao.jpg" alt="Arte da 5ª edição do Vivências Musicais" loading="lazy"></span><span class="pmeta"><span class="pform">Vivências Musicais · Arte · 29/04/2025</span><span class="ptitle">A 5ª edição do Vivências tá ON</span><span class="pprop">Arte de anúncio da edição, com identidade do projeto e patrocinadores em assinatura limpa.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/DAQo38Sp2Fi/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-grav-vivencias-2024.jpg" alt="Cartaz do concerto final do Vivências Musicais 2024" loading="lazy"></span><span class="pmeta"><span class="pform">Vivências Musicais · Arte · 23/09/2024</span><span class="ptitle">Concerto final: Eu só quero é ser feliz</span><span class="pprop">Convite do concerto final da edição de 2024, em linguagem de lambe-lambe colado na rua.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><div class="post"><span class="art"><img src="assets/art-grav-gostos.jpg" alt="Arte do Vivências Musicais: 95% dos jovens acreditam que os gostos musicais se aproximam" loading="lazy"></span><span class="pmeta"><span class="pform">Vivências Musicais · Arte de pesquisa</span><span class="ptitle">95% dos jovens: gostos que se aproximam</span><span class="pprop">Dado de pesquisa sobre juventude e música virando argumento do projeto, em arte tipográfica.</span><span class="pmetrics">Dado citado na peça</span></span></div></div>
+    </article>
+
+    <article class="case" id="solar">
+      <header class="case-head"><span class="num">05</span><div class="case-id"><p class="spec">Energia solar · jun/2023 a jun/2024</p><h3>SolarMarket</h3><a class="handle" href="https://www.instagram.com/solarmarket_br/" target="_blank" rel="noopener">@solarmarket_br ↗</a></div><div class="follow"><b>11.159</b><span data-i18n="followtoday">seguidores hoje</span></div></header>
+      <p class="line" data-i18n="solline">Comunicação B2B para uma plataforma de gestão do integrador solar: conteúdo que ensina o integrador a vender, traduz regulação do setor e transforma marco da empresa em prova social. Social media, design, comunidade, CRM e e-mail marketing.</p>
+      <div class="nums"><div class="numb"><b>R$ 30 milhões</b><span>em financiamentos, marco comunicado em 2024</span></div><div class="numb"><b>11.159</b><span>seguidores hoje no perfil</span></div><div class="numb"><b>B2B</b><span>público de integradores solares</span></div><div class="numb"><b>Intersolar 2023</b><span>cobertura da feira do setor em São Paulo</span></div></div>
+      <div class="posts square"><a class="post" href="https://www.instagram.com/p/C4_j2cjMup2/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-sol-30milhoes.jpg" alt="Arte da SolarMarket: mais de 30 milhões de reais em financiamentos" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Arte · 26/03/2024</span><span class="ptitle">Mais de R$ 30 milhões em financiamentos</span><span class="pprop">Marco da plataforma virando prova social para integradores solares.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/C7zEBSVPpWt/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-sol-calculadora.jpg" alt="Arte da SolarMarket: Calculadora Solar para atrair leads" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Carrossel · 04/06/2024</span><span class="ptitle">Calculadora Solar: atrair leads</span><span class="pprop">Ferramenta de captação apresentada como arma de venda para a empresa do integrador.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/C8XbpmFunRr/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-sol-excel.jpg" alt="Arte da SolarMarket: Integrador Solar, você ainda usa Excel?" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Carrossel · 18/06/2024</span><span class="ptitle">Integrador Solar, você ainda usa Excel?</span><span class="pprop">Pergunta de dor do público B2B, com 4 razões para migrar para a plataforma.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><a class="post" href="https://www.instagram.com/p/C8sVxw5Oe5k/" target="_blank" rel="noopener"><span class="art"><img src="assets/art-sol-crm.jpg" alt="Arte da SolarMarket: CRM para impulsionar vendas" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Carrossel · 26/06/2024</span><span class="ptitle">CRM, o segredo para impulsionar vendas</span><span class="pprop">Gestão de relacionamento explicada para o integrador que ainda vende no improviso.</span><span class="pgo"><span class="go" data-i18n="viewig">Ver no Instagram ↗</span></span></span></a><div class="post"><span class="art"><img src="assets/art-sol-leads.jpg" alt="Arte da SolarMarket: como criar posts irresistíveis e atrair leads solares" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Arte</span><span class="ptitle">#SolarVendas: posts que atraem leads</span><span class="pprop">Conteúdo educativo para o integrador aprender a captar clientes nas redes.</span></span></div><div class="post"><span class="art"><img src="assets/art-sol-bateria.jpg" alt="Arte da SolarMarket: 7 fatores para escolher a bateria ideal" loading="lazy"></span><span class="pmeta"><span class="pform">SolarMarket · Arte</span><span class="ptitle">A bateria ideal para o seu projeto solar</span><span class="pprop">Tema técnico traduzido em lista prática, formato que o integrador salva e compartilha.</span></span></div></div>
+    </article>
+  </section>
+
+  <section id="video" aria-label="Vídeo: captação e edição">
+    <div class="sec-head"><h2 data-i18n-html="vidh">Vídeo: captação e <em>edição</em></h2>
+    <p class="sec-note" data-i18n="vidnote">Captação e edição minhas, do evento ao corte final. Os vídeos tocam aqui mesmo, sem precisar ir ao Instagram: clique num vídeo para ouvir com som e clique de novo para pausar.</p></div>
+    <div class="videos"><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-midio-expo-favela.jpg" src="assets/video-midio-expo-favela.mp4" aria-label="Midio Corp: cobertura da Expo Favela Innovation 2026"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Captação e edição · cobertura de evento · 0:51</span><h4>Midio Corp na Expo Favela Innovation</h4><p>Cobertura do evento no Museu do Amanhã, pelo segundo ano consecutivo: captação em campo e edição do reel publicado pela Midio Corp.</p><a href="https://www.instagram.com/reel/DWkb8QDDI7G/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-mesa-negocios-3.jpg" src="assets/video-mesa-negocios-3.mp4" aria-label="Mesa de Negócios JPA 3.0: cobertura do evento"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Captação e edição · cobertura de evento · 1:24</span><h4>Mesa de Negócios JPA 3.0</h4><p>Terceira edição do encontro de networking empresarial em Jacarepaguá, com palestras, dinâmicas e conexões entre empresários.</p><a href="https://www.instagram.com/reel/DfihOgKJesg/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-mesa-negocios-2.jpg" src="assets/video-mesa-negocios-2.mp4" aria-label="Mesa de Negócios JPA 2.0: cobertura do evento"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Captação e edição · cobertura de evento · 0:51</span><h4>Mesa de Negócios JPA 2.0</h4><p>Cobertura da segunda edição: empresários, palestrantes e bastidores do evento de networking.</p><a href="https://www.instagram.com/reel/DbjPC3wp9qT/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-mesa-negocios-joao-moncores.jpg" src="assets/video-mesa-negocios-joao-moncores.mp4" aria-label="João Monçores no Mesa de Negócios JPA 2.0"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Captação e edição · corte de palestra · 0:42</span><h4>João Monçores no Mesa de Negócios 2.0</h4><p>Corte da palestra sobre estratégias para otimizar o time de vendas e o processo comercial.</p><a href="https://www.instagram.com/reel/DbohOruJGbA/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-mesa-negocios-fernandez.jpg" src="assets/video-mesa-negocios-fernandez.mp4" aria-label="Matheus Fernandez, da Fernandez Multimarcas, no Mesa de Negócios JPA"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Captação e edição · depoimento · 0:31</span><h4>Fernandez Multimarcas no Mesa de Negócios</h4><p>Depoimento de Matheus Fernandez sobre a experiência de participar do evento.</p><a href="https://www.instagram.com/reel/DbrHb5fJUP_/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-taste.jpg" src="assets/video-taste-norteshopping.mp4" aria-label="Taste Lab, Norte Shopping"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Cobertura comercial · 0:28</span><h4>Taste Lab, Norte Shopping</h4><p>Gravação e edição de cobertura comercial para o feed e os stories.</p><a href="https://www.instagram.com/reel/Cxq5CwSOFEf/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-barbearia.jpg" src="assets/video-barbearia-norteshopping.mp4" aria-label="Marquinhos Barber Shop, Norte Shopping"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Vídeo promocional · 1:11</span><h4>Marquinhos Barber Shop, Norte Shopping</h4><p>Vídeo promocional de negócio local, pensado para captar cliente do bairro.</p></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-kathely.jpg" src="assets/video-empodera-kathely.mp4" aria-label="Empodera: Kathely, do Pretas em Campo"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Depoimento · 2:16</span><h4>Empodera: Kathely, do Pretas em Campo</h4><p>Depoimento gravado em campo, com roteiro de perguntas e edição legendada.</p><a href="https://www.instagram.com/reel/DOJXY-TkV0v/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><video muted loop playsinline preload="metadata" poster="assets/poster-gisella.jpg" src="assets/video-empodera-gisella.mp4" aria-label="Empodera: Gisella, do Pretas em Campo"></video><button type="button" class="sound" aria-pressed="false" data-i18n="soundon">Ouvir com som</button></div><div class="vmeta"><span class="pform">Depoimento · 1:18</span><h4>Empodera: Gisella, do Pretas em Campo</h4><p>Captação na quadra e direção leve para a participante se sentir à vontade.</p><a href="https://www.instagram.com/reel/DPyx1WkESJm/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><img src="assets/art-reel-mapa.jpg" alt="Frame do reel Mapa da Mina" loading="lazy"><div class="reel-ui"><div class="reel-top"><span>Reels</span><span aria-hidden="true">◎</span></div><div class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div><div class="reel-cap"><b>@mapadamina</b>Um ambiente moderno e aconchegante para escolher suas semijoias.</div><div class="reel-bar"><i></i></div></div></div></div><div class="vmeta"><span class="pform">Reel de loja · semijoias</span><h4>Mapa da Mina</h4><p>Reel de apresentação da loja, com a vitrine como protagonista e legenda de benefício na tela.</p><a href="https://www.instagram.com/mapadamina/" target="_blank" rel="noopener">Ver perfil no Instagram ↗</a></div></div><div class="vcard"><div class="phone"><img src="assets/art-reel-acaba.jpg" alt="Frame do reel Só acaba quando termina" loading="lazy"><div class="reel-ui"><div class="reel-top"><span>Reels</span><span aria-hidden="true">◎</span></div><div class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div><div class="reel-cap"><b>Reel</b>Só acaba quando termina.</div><div class="reel-bar"><i></i></div></div></div></div><div class="vmeta"><span class="pform">Capa de reel</span><h4>Só acaba quando termina</h4><p>Capa com título forte para segurar o clique no feed.</p></div></div><div class="vcard"><div class="phone"><img src="assets/art-reel-2024.jpg" alt="Frame do reel Como vou ser triste em 2024" loading="lazy"><div class="reel-ui"><div class="reel-top"><span>Reels</span><span aria-hidden="true">◎</span></div><div class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div><div class="reel-cap"><b>Reel</b>Como vou ser triste em 2024?</div><div class="reel-bar"><i></i></div></div></div></div><div class="vmeta"><span class="pform">Capa de reel</span><h4>Como vou ser triste em 2024</h4><p>Capa no formato da trend do ano, adaptada para a marca.</p></div></div></div>
+  </section>
+
+  <section id="identidades" aria-label="Identidades visuais">
+    <div class="sec-head"><h2 data-i18n-html="idh">Marcas que ajudei a <em>tirar do papel</em></h2>
+    <p class="sec-note" data-i18n="idnote">Identidade visual com logo contida nos cards e as aplicações reais da marca em seguida.</p></div>
+    <article class="case">
+      <header class="case-head"><span class="num">01</span><div class="case-id"><p class="spec">Identidade visual</p><h3>Space Motors</h3><a class="handle" href="https://www.instagram.com/spacemotorrj/" target="_blank" rel="noopener">@spacemotorrj ↗</a></div><div class="follow"><b>Manual</b><span>logo, variações e aplicações</span></div></header>
+      <div class="logorow"><img src="assets/space-logo.webp" alt="Logo da Space Motors"></div>
+      <div class="idgrid"><figure><span class="art"><img src="assets/sm-app-conceito.webp" alt="Conceito da marca" loading="lazy"></span><figcaption>Conceito da marca</figcaption></figure><figure><span class="art"><img src="assets/sm-app-manual.webp" alt="Capa do manual da marca" loading="lazy"></span><figcaption>Capa do manual da marca</figcaption></figure><figure><span class="art"><img src="assets/sm-app-celular.webp" alt="Aplicação em app" loading="lazy"></span><figcaption>Aplicação em app</figcaption></figure><figure><span class="art"><img src="assets/sm-app-mockups.webp" alt="Mockups da identidade" loading="lazy"></span><figcaption>Mockups da identidade</figcaption></figure><figure><span class="art"><img src="assets/sm-app-outdoor.webp" alt="Outdoor" loading="lazy"></span><figcaption>Outdoor</figcaption></figure><figure><span class="art"><img src="assets/sm-app-metro.webp" alt="Mídia em metrô" loading="lazy"></span><figcaption>Mídia em metrô</figcaption></figure></div>
+    </article>
+    <article class="case">
+      <header class="case-head"><span class="num">02</span><div class="case-id"><p class="spec">Identidade visual</p><h3>Silas EV</h3><span class="handle">Electric Vehicle</span></div><div class="follow"><b>Aplicações</b><span>papelaria, vestuário e parede</span></div></header>
+      <div class="logorow"><img src="assets/silas-logo.webp" alt="Logo da Silas EV"></div>
+      <div class="idgrid"><figure><span class="art"><img src="assets/silas-mock-cartoes.webp" alt="Cartões da marca" loading="lazy"></span><figcaption>Cartões da marca</figcaption></figure><figure><span class="art"><img src="assets/silas-mock-papelaria.webp" alt="Papelaria" loading="lazy"></span><figcaption>Papelaria</figcaption></figure><figure><span class="art"><img src="assets/silas-mock-escura.webp" alt="Papelaria escura" loading="lazy"></span><figcaption>Papelaria escura</figcaption></figure><figure><span class="art"><img src="assets/silas-mock-camiseta.webp" alt="Camiseta" loading="lazy"></span><figcaption>Camiseta</figcaption></figure><figure><span class="art"><img src="assets/silas-mock-moletom.webp" alt="Moletom" loading="lazy"></span><figcaption>Moletom</figcaption></figure><figure><span class="art"><img src="assets/silas-mock-parede.webp" alt="Aplicação em parede" loading="lazy"></span><figcaption>Aplicação em parede</figcaption></figure></div>
+    </article>
+  </section>
+
+  <div class="method" id="metodo">
+    <p class="kicker" data-i18n="metk">Método</p>
+    <h2 data-i18n-html="meth">Planejamento primeiro, <em>peça depois.</em></h2>
+    <p data-i18n="metp">Seja uma clínica do público AA, um projeto social ou uma plataforma B2B, o caminho é o mesmo: entender o público e o objetivo, desenhar a pauta, produzir com critério e medir com os números que existem. Sem promessa milagrosa e sem maquiagem em métrica.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3 data-i18n="ms1t">Diagnóstico</h3><p data-i18n="ms1p">Perfil, público, concorrência e objetivo do projeto, antes de qualquer arte.</p></div>
+      <div class="step"><b>02</b><h3 data-i18n="ms2t">Planejamento</h3><p data-i18n="ms2p">Pilares, calendário editorial e o lugar de cada tema no funil.</p></div>
+      <div class="step"><b>03</b><h3 data-i18n="ms3t">Produção</h3><p data-i18n="ms3p">Copy, capas, carrosséis, roteiros e vídeo com a mesma assinatura.</p></div>
+      <div class="step"><b>04</b><h3 data-i18n="ms4t">Leitura de números</h3><p data-i18n="ms4p">Métricas públicas acompanhadas e pauta ajustada pelo que responde.</p></div>
+    </div>
+  </div>
+
+  <section id="servicos" aria-label="Serviços">
+    <div class="sec-head"><h2 data-i18n-html="svch">O que eu <em>faço</em></h2>
+    <p class="sec-note" data-i18n="svcnote">Para marcas, clínicas, projetos e negócios locais que querem presença digital com estratégia, não só post bonito.</p></div>
+    <div class="svc"><b>01</b><h3 data-i18n="svc1t">Social media</h3><p data-i18n="svc1p">Gestão de contas com calendário, publicação e constância nas redes.</p></div><div class="svc"><b>02</b><h3 data-i18n="svc2t">Planejamento estratégico</h3><p data-i18n="svc2p">Pilares de conteúdo, tom de voz e calendário editorial por objetivo.</p></div><div class="svc"><b>03</b><h3 data-i18n="svc3t">Redação e roteiros</h3><p data-i18n="svc3p">Legendas, campanhas e roteiros em português e inglês.</p></div><div class="svc"><b>04</b><h3 data-i18n="svc4t">Artes para redes</h3><p data-i18n="svc4p">Posts, carrosséis e stories com identidade consistente.</p></div><div class="svc"><b>05</b><h3 data-i18n="svc5t">Vídeo e storymaking</h3><p data-i18n="svc5p">Gravação no local, roteiro pronto e edição para postar.</p></div><div class="svc"><b>06</b><h3 data-i18n="svc6t">Identidade visual</h3><p data-i18n="svc6p">Logo, variações, cores, fontes e aplicações da marca.</p></div><div class="svc"><b>07</b><h3 data-i18n="svc7t">Google Ads</h3><p data-i18n="svc7p">Campanhas no Google para captar clientes com intenção de compra.</p></div><div class="svc"><b>08</b><h3 data-i18n="svc8t">Analytics e métricas</h3><p data-i18n="svc8p">Números públicos e relatórios para decidir com dados.</p></div><div class="svc"><b>09</b><h3 data-i18n="svc9t">Site para negócio local</h3><p data-i18n="svc9p">Página simples com serviços, fotos, mapa, horários e WhatsApp.</p></div>
+  </section>
+
+  <section id="trajetoria" aria-label="Trajetória">
+    <div class="sec-head"><h2 data-i18n-html="tlh">Mini resumo da <em>experiência</em></h2>
+    <p class="sec-note" data-i18n="tlnote">Publicidade pela Universidade Veiga de Almeida e atuação em comunicação e mídias sociais desde 2020.</p></div>
+    <div class="tl"><time data-i18n="tl1d">Mai 2024 a jun 2026</time><h3><span data-i18n="tl1t">Analista de Comunicação e Conteúdo</span> <span>· Porto de Ideias</span></h3><p data-i18n="tl1p">Comunicação da Empodera e da Graviola: planejamento estratégico, conteúdo, audiovisual e presença digital dos projetos.</p></div><div class="tl"><time data-i18n="tl2d">6 meses</time><h3><span data-i18n="tl2t">Especialista de Mídias Digitais Pleno</span> <span>· JP Idea</span></h3><p data-i18n="tl2p">5 contas atendidas, incluindo a MedStation, nos Estados Unidos, com copy e roteiros em português e inglês.</p></div><div class="tl"><time data-i18n="tl3d">Jun 2023 a jun 2024</time><h3><span data-i18n="tl3t">Social Media e Designer</span> <span>· Solar Market</span></h3><p data-i18n="tl3p">Conteúdo B2B para integradores solares, design, comunidade, CRM e e-mail marketing.</p></div><div class="tl"><time data-i18n="tl4d">2022</time><h3><span data-i18n="tl4t">Analista de Mídias Digitais Jr.</span> <span>· BR Content</span></h3><p data-i18n="tl4p">Marketing político: campanhas, monitoramento e leitura de tendências.</p></div><div class="tl"><time data-i18n="tl5d">2020 a 2022</time><h3><span data-i18n="tl5t">Gerente de Contas</span> <span>· Agência Lente</span></h3><p data-i18n="tl5p">Marketing médico para o público A e AA: planejamento, copy, capas e coordenação de contas.</p></div>
+  </section>
+
+  <section id="como-funciona" aria-label="Como funciona">
+    <div class="sec-head"><h2 data-i18n-html="proch">Do primeiro papo ao <em>resultado no ar</em></h2>
+    <p class="sec-note" data-i18n="procnote">Conversa e diagnóstico, proposta fechada com nota fiscal, execução e acompanhamento.</p></div>
+    <div class="brief-wrap">
+      <div>
+        <p class="lede" style="font-size:1.05rem" data-i18n="brieflead">Disponibilidade imediata para trabalho remoto ou presencial no Rio de Janeiro, incluindo gravação e cobertura. Social media, estratégia de conteúdo, copy e roteiros em português e inglês.</p>
+        <div class="tools"><span data-i18n="tag1">Marketing médico</span><span data-i18n="tag2">Advocacia</span><span data-i18n="tag3">Cultura</span><span data-i18n="tag4">Entretenimento</span><span data-i18n="tag5">Impacto social</span></div>
+      </div>
+      <form class="brief" id="briefForm">
+        <h3 data-i18n="brieft">Monte seu pedido em 20 segundos</h3>
+        <p data-i18n="briefs">Escolha, conte em uma linha e eu recebo tudo no WhatsApp.</p>
+        <label id="lbl-servico" data-i18n="briefq1">O que você precisa?</label>
+        <div class="chips" role="group" aria-labelledby="lbl-servico" id="svcChips">
+          <button type="button" class="chip" aria-pressed="true">Social media</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip2">Planejamento</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip3">Redação e roteiros</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip4">Identidade visual</button>
+          <button type="button" class="chip" aria-pressed="false">Google Ads</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip6">Artes e vídeo</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip7">Site para meu negócio</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chip8">Conteúdo completo</button>
+        </div>
+        <label id="lbl-prazo" data-i18n="briefq2">Para quando?</label>
+        <div class="chips" role="group" aria-labelledby="lbl-prazo" id="prazoChips">
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chipp1">É urgente</button>
+          <button type="button" class="chip" aria-pressed="true" data-i18n="chipp2">Este mês</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="chipp3">Estou planejando</button>
+        </div>
+        <label for="briefText" data-i18n="briefq3">Sobre o projeto</label>
+        <textarea id="briefText" placeholder="Ex.: tenho uma clínica e quero planejamento e conteúdo para captar pacientes"></textarea>
+        <button type="submit" class="btn btn-dark" data-i18n="briefsend">Enviar pedido no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" aria-label="Dúvidas">
+    <div class="sec-head"><h2 data-i18n-html="faqh">Antes de <em>chamar</em></h2></div>
+    <details><summary data-i18n="faq1q">Como peço um orçamento?</summary><p data-i18n="faq1a">Chama no WhatsApp, me conta o projeto e eu retorno com escopo e prazo, sem compromisso.</p></details><details><summary data-i18n="faq2q">Qual é o prazo? Dá para começar amanhã?</summary><p data-i18n="faq2a">A diária de gravação é o mais rápido de agendar. O resto tem prazo fechado na proposta, antes de começar.</p></details><details><summary data-i18n="faq3q">Você grava no meu local?</summary><p data-i18n="faq3a">Sim, no seu espaço ou evento, no Rio de Janeiro. Levo o roteiro pronto e cubro os stories no mesmo dia.</p></details><details><summary data-i18n="faq4q">Você faz site?</summary><p data-i18n="faq4a">Sim: página simples com serviços, fotos, mapa, horários e botão de WhatsApp.</p></details><details><summary data-i18n="faq5q">Você faz identidade visual?</summary><p data-i18n="faq5a">Sim: logo, variações, cores, fontes e aplicações. Veja Space Motors e Silas EV aqui na página.</p></details><details><summary data-i18n="faq6q">Você faz gerenciamento mensal do Instagram?</summary><p data-i18n="faq6a">Sim: calendário, artes, legendas, roteiros, publicação e métricas, com escopo fechado na proposta.</p></details><details><summary data-i18n="faq7q">Você emite nota fiscal?</summary><p data-i18n="faq7a">Sim. Tenho CNPJ e emito nota fiscal para todos os projetos.</p></details><details><summary data-i18n="faq8q">Você atende onde?</summary><p data-i18n="faq8a">Gravação, cobertura e storymaking presenciais são no Rio de Janeiro. Site, identidade, conteúdo e gerenciamento eu atendo remotamente para todo o Brasil.</p></details>
+  </section>
+
+  <div class="about">
+    <img src="assets/vinicius-pb.jpg" alt="Retrato em preto e branco de Vinicius Martins" loading="lazy">
+    <div>
+      <p class="kicker" data-i18n="aboutk">Quem assina</p>
+      <h2 data-i18n-html="abouth">Vinicius Martins, <em>publicitário</em> e estrategista de conteúdo.</h2>
+      <p data-i18n="aboutp1">Formado em Publicidade pela Universidade Veiga de Almeida, atuo com mídias sociais e conteúdo desde 2020. Gerenciei contas grandes, incluindo perfil com mais de 700 mil seguidores, em marketing médico, advocacia, cultura, entretenimento e impacto social, sempre com planejamento estratégico na frente da peça.</p>
+      <p data-i18n="aboutp2">Tenho disponibilidade imediata para trabalho remoto ou presencial no Rio de Janeiro, incluindo gravação e cobertura. Também atendo projetos com CNPJ e emissão de nota fiscal.</p>
+      <a class="btn btn-dark" href="https://wa.me/5521990075829?text=Ol%C3%A1%2C%20Vinicius!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-i18n="aboutcta">Falar comigo no WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="final">
+    <h2 data-i18n-html="finalh">Busca um social media para a <em>sua equipe?</em></h2>
+    <p data-i18n="finalp">Disponibilidade imediata, remoto ou no Rio de Janeiro. Social media, estratégia de conteúdo, copy, roteiros e vídeo, com cases e números nesta página.</p>
+    <div class="links">
+      <a class="btn btn-dark" href="https://wa.me/5521990075829?text=Ol%C3%A1%2C%20Vinicius!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-i18n="finalcta">Começar a conversa ↗</a>
+      <a class="btn btn-line" href="https://www.instagram.com/vinnmartins" target="_blank" rel="noopener">@vinnmartins</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/vinicius-martins-b79484245" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p data-i18n="foot1">Seguidores verificados em dezembro de 2026: são os números de hoje de cada perfil e não representam crescimento atribuído ao período. Curtidas e comentários são os números públicos dos posts publicados enquanto atuei em cada conta. Peças médicas da Agência Lente, de novembro de 2021 a junho de 2023, e perfil da MedStation gerenciado na JP Idea.</p>
+  <p>Vinicius Martins · Rio de Janeiro · <span data-i18n="foot2">atendimento remoto</span></p>
+</div></footer>
+
+<script>
+var I18N = {"en": {"brandsub": "Social Media · Content · Copy", "nav1": "Case studies", "nav2": "Video", "nav3": "Services", "nav4": "Experience", "kicker": "Social Media · Content Strategy · Copy & Scripts", "h1": "Strategy, content and <em>positioning.</em>", "lede": "I'm Vinicius Martins, a creative and content strategist. Since 2020, I've managed large accounts, including a profile with more than 700,000 followers, across medical marketing, law firms, culture, entertainment and social impact. Social media, content strategy, copy, scripts and video, from research to publishing, with public numbers to back it up.", "herocta1": "View case studies ↓", "herocta2": "Message me on WhatsApp", "st1": "followers on the largest profile I've managed, among 60+ accounts", "st2": "combined followers today across the 9 medical profiles I managed at Agência Lente", "st3": "posts and reels published during my time at Empodera and Graviola", "st4b": "Available now", "st4": "ready to start, remote or in Rio de Janeiro, in the field since 2020", "idxh": "The <em>case studies</em>", "idxnote": "Medical marketing, social impact, culture, entertainment and energy. Each case shows the actual work, the thinking behind each topic and the public numbers from that period.", "idx1n": "Medical marketing", "idx1s": "Agência Lente", "idx1f": "9 profiles managed", "idxjps": "A separate project · Mid-level Digital Media Specialist", "idxjpf": "5 accounts managed", "jpspec": "A separate project · 6 months", "jprole": "Mid-level Digital Media Specialist", "jpaccounts": "accounts managed", "jpline": "A separate job from Agência Lente, as listed on my résumé: at JP Idea I managed five accounts, writing copy and scripts in Portuguese and English, including MedStation, a clinic in the United States serving Brazilians living abroad.", "idx2s": "Social impact through sport", "idx3s": "Culture and tax-incentive funding", "idx4s": "Solar energy · B2B communications", "idx5n": "Video: filming and editing", "idx5s": "Event coverage, testimonials and reels", "idx5f": "9 videos to watch on this site", "idx6n": "Brand identity", "idx6f": "Logo and brand applications", "casesh": "Case studies, <em>piece by piece</em>", "casesnote": "Every piece is shown at the same size and in its original format. Under each one you'll find the topic, the thinking behind it and, where they're public, the numbers.", "medline": "At Agência Lente, medical profiles for high-income (A/AA) audiences in Brazil: positioning, content planning, topics, covers, carousels and copy, from brief to publishing. Every topic starts with a real patient concern and has a job to do in the funnel: attract attention, build consideration and move people toward booking, always within medical advertising rules.", "fall": "All", "fderm": "Dermatology", "fvasc": "Vascular surgery", "fpedia": "Pediatrics", "sp1t": "Bariatric surgery", "sp1p": "Content for the research-heavy journey patients go through before they choose a surgeon.", "sp2t": "Plastic surgery", "sp2p": "Desire and self-esteem handled with care, never with promises about results.", "sp3t": "Scalp dermatology", "sp3p": "Trichology and hair therapy positioned as the medical specialty it is.", "sp4t": "Ophthalmology", "sp4p": "Vision concerns turned into clear, educational content.", "sp5t": "Clinics", "sp5p": "A consistent digital presence that matches the standard of the clinic and its patients.", "empline": "Strategy, copy, scripts and video for Empodera's projects. Empodera is a nonprofit that uses sport to champion the rights of girls and women. I bring the same rigor to social-impact work as I would to any brand: content planned around each community, scripted testimonials and impact data turned into a clear, persuasive story.", "pressk": "Press coverage", "pressh": "Pretas em Campo on <em>Globo Comunidade</em>", "pressp1": "The project was featured on <b>Globo Comunidade, on G1 and TV Globo</b>, showing how around 130 girls from Santa Cruz, Pedra de Guaratiba and Ilha do Governador are learning soccer, leadership, self-esteem and their rights. The reel announcing the feature got <b>667 likes and 38 comments</b>, the best performance in this selection.", "pressp2": "Empodera also co-leads <b>Equal Play Effect Brazil</b>, a <b>FIFA Women's Football and Common Goal</b> initiative building toward the FIFA Women's World Cup 2027 and bringing together 15 football-for-good organizations across Brazil.", "pressl1": "Watch the feature reel ↗", "pressl2": "Equal Play Effect Brazil ↗", "empdetail": "<b>Futuros Seguros:</b> 21 posts and 3,113 likes. <b>Pretas em Campo:</b> 17 posts and 2,964 likes in the set reviewed. These are the public numbers for posts from that period, checked in December 2026. Views and reach aren't public, so they're not included.", "gravline": "Content strategy and digital presence for a cultural production company with 15 years of work behind it and projects funded through Brazil's culture incentive laws. The content mixes behind-the-scenes material, local communities and research findings, and it always leads with the project itself rather than just photos from the event.", "gravk": "Project results", "gravh": "Guardiões da Natureza, <em>by the numbers</em>", "gravp1": "In August 2025, the project toured <b>four cities in Pará</b> (Marabá, Parauapebas, Belém and Ananindeua), with free workshops and performances in theaters, public squares and schools. The closing reel sums it up: <b>more than 3,000 people reached, 1,801 students</b> taking part, and carbon emissions offset.", "gravp2": "Presented by the <b>Ministry of Culture and Instituto Cultural Vale</b> through Brazil's Federal Culture Incentive Law, with sponsorship from Itaú Unibanco. In Vivências Musicais, the 2025 edition brought together <b>40 participants with disabilities across 30 sessions</b> with APAE Niterói.", "gravl1": "Watch the results reel ↗", "gravl2": "Project page ↗", "solline": "B2B communications for a management platform built for solar installers: content that helps installers sell, explains sector regulation in plain language and turns company milestones into social proof. Social media, design, community management, CRM and email marketing.", "vidh": "Video: filming and <em>editing</em>", "vidnote": "Filmed and edited by me, from the event floor to the final cut. The videos play right here, no need to open Instagram: click a video to hear it with sound, click again to pause.", "idh": "Brands I've helped <em>bring to life</em>", "idnote": "Brand identity work, with each logo shown in a card and the real brand applications right below.", "metk": "How I work", "meth": "Strategy first, <em>content second.</em>", "metp": "Whether it's a clinic serving high-income patients, a social-impact project or a B2B platform, the process is the same: understand the audience and the goal, plan the content, produce it well and measure what the available numbers actually show. No miracle promises, and no dressing up the metrics.", "ms1t": "Discovery", "ms1p": "Audience, competitors, current profile and project goals, all mapped out before any creative work starts.", "ms2t": "Content planning", "ms2p": "Content pillars, an editorial calendar and a clear role for every topic in the funnel.", "ms3t": "Production", "ms3p": "Copy, covers, carousels, scripts and video, all with one consistent voice.", "ms4t": "Measuring results", "ms4p": "I track the public metrics and adjust the content based on what people actually respond to.", "svch": "What I <em>do</em>", "svcnote": "For brands, clinics, projects and local businesses that want a digital presence built on strategy, not just good-looking posts.", "tlh": "My experience <em>at a glance</em>", "tlnote": "Advertising degree from Universidade Veiga de Almeida; working in communications and social media since 2020.", "proch": "From our first conversation to <em>work that's live</em>", "procnote": "We talk through the project, I send a fixed proposal (invoicing included), then I produce the work and keep you updated.", "brieflead": "Available now for remote work or in person in Rio de Janeiro, including filming and event coverage. Social media, content strategy, copy and scripts in Portuguese and English.", "brieft": "Tell me what you need in 20 seconds", "briefs": "Pick a few options, add one line about the project, and I'll get it all on WhatsApp.", "briefq1": "What do you need?", "briefq2": "When do you need it?", "briefq3": "About the project", "briefsend": "Send it on WhatsApp", "chip2": "Content strategy", "chip3": "Copywriting & scripts", "chip4": "Brand identity", "chip6": "Design & video", "chip7": "A website for my business", "chip8": "End-to-end content", "chipp1": "It's urgent", "chipp2": "This month", "chipp3": "I'm still planning", "faqh": "Before you <em>reach out</em>", "aboutk": "About me", "abouth": "Vinicius Martins, <em>creative strategist</em> and content strategist.", "aboutp1": "I'm a creative and content strategist with a degree in Advertising from Universidade Veiga de Almeida, working in social media and content since 2020. I've managed large accounts, including a profile with more than 700,000 followers, across medical marketing, law firms, culture, entertainment and social impact, always with strategy leading the creative work.", "aboutp2": "I'm available now for remote work or in person in Rio de Janeiro, including filming and event coverage. I also take on projects invoicing through my registered company.", "aboutcta": "Message me on WhatsApp", "finalh": "Looking for a social media specialist for <em>your team?</em>", "finalp": "Available now, remote or in Rio de Janeiro. Social media, content strategy, copy, scripts and video, with case studies and numbers on this page.", "finalcta": "Start the conversation ↗", "foot1": "Follower counts checked in December 2026. They're each profile's numbers today, not growth attributed to my time there. Likes and comments are the public numbers on posts published while I worked on each account. Medical work from Agência Lente, November 2021 to June 2023, and the MedStation profile managed at JP Idea.", "foot2": "working remotely from Brazil", "svc1t": "Social media management", "svc1p": "Day-to-day account management, with a content calendar and consistent publishing.", "svc2t": "Content strategy", "svc2p": "Content pillars, tone of voice and an editorial calendar built around your goals.", "svc3t": "Copywriting & scripts", "svc3p": "Captions, campaigns and scripts in Portuguese and English.", "svc4t": "Social media design", "svc4p": "Posts, carousels and stories with a consistent visual identity.", "svc5t": "Video & storymaking", "svc5p": "Filming on location, scripts written in advance and edits ready to post.", "svc6t": "Brand identity", "svc6p": "Logo, variations, colors, typography and brand applications.", "svc7t": "Google Ads", "svc7p": "Google campaigns that reach people who are already looking to buy.", "svc8t": "Analytics & reporting", "svc8p": "Clear numbers and reports, so decisions are based on data, not guesswork.", "svc9t": "Websites for local businesses", "svc9p": "A simple page with your services, photos, a map, opening hours and a WhatsApp button.", "tl1d": "May 2024 to Jun 2026", "tl1t": "Communications and Content Analyst", "tl1p": "Communications for Empodera and Graviola: content strategy, social media, video and digital presence across their projects.", "tl2d": "6 months", "tl2t": "Mid-Level Digital Media Specialist", "tl2p": "Managed five accounts, including MedStation in the United States, writing copy and scripts in Portuguese and English.", "tl3d": "Jun 2023 to Jun 2024", "tl3t": "Social Media and Graphic Designer", "tl3p": "B2B content for solar installers, plus design, community management, CRM and email marketing.", "tl4d": "2022", "tl4t": "Junior Digital Media Analyst", "tl4p": "Political marketing: campaigns, social listening and trend analysis.", "tl5d": "2020 to 2022", "tl5t": "Account Manager", "tl5p": "Medical marketing for high-income (A/AA) audiences: content planning, copy, covers and account management.", "faq1q": "How do I get a quote?", "faq1a": "Message me on WhatsApp and tell me about the project. I'll come back with a scope and timeline, no strings attached.", "faq2q": "How long does it take? Can we start tomorrow?", "faq2a": "A filming day is the quickest thing to book. For everything else, the timeline is agreed in the proposal before we start.", "faq3q": "Will you film at my business?", "faq3a": "Yes, at your space or event in Rio de Janeiro. I'll arrive with the script ready and cover stories the same day.", "faq4q": "Do you build websites?", "faq4a": "Yes: a simple page with your services, photos, a map, opening hours and a WhatsApp button.", "faq5q": "Do you design brand identities?", "faq5a": "Yes: logo, variations, colors, typography and applications. You can see Space Motors and Silas EV on this page.", "faq6q": "Do you offer monthly Instagram management?", "faq6a": "Yes: content calendar, design, captions, scripts, publishing and metrics, with the scope agreed upfront in the proposal.", "faq7q": "Can you invoice me?", "faq7a": "Yes. I invoice through my registered company on every project.", "faq8q": "Where do you work?", "faq8a": "Filming, event coverage and storymaking are in person in Rio de Janeiro. Websites, brand identity, content and social media management are remote, for clients across Brazil and abroad.", "st2b": "1.67 million", "followtoday": "followers today", "followtotal": "combined followers today", "viewig": "View on Instagram ↗", "idx2f": "144 posts and reels", "idx3f": "224 posts and reels", "idx4f": "11,159 followers today", "soundon": "Turn sound on", "tag1": "Medical marketing", "tag2": "Law firms", "tag3": "Culture", "tag4": "Entertainment", "tag5": "Social impact", "tagavail": "Available now · remote or Rio de Janeiro", "fclin": "Clinic (USA)"}, "es": {"brandsub": "Social media · Contenido · Copy", "nav1": "Casos", "nav2": "Video", "nav3": "Servicios", "nav4": "Trayectoria", "kicker": "Social media · Estrategia de contenido · Copy y guiones", "h1": "Estrategia, contenido y <em>posicionamiento.</em>", "lede": "Soy Vinicius Martins, publicitario y estratega de redes sociales. Desde 2020 gestiono cuentas grandes, incluido un perfil con más de 700 mil seguidores, en nichos como marketing médico, abogacía, cultura, entretenimiento e impacto social. Social media, estrategia de contenido, copy, guiones y video, del diagnóstico a la publicación, con números públicos para mostrar el resultado.", "herocta1": "Ver los casos ↓", "herocta2": "Escríbeme por WhatsApp", "st1": "seguidores en el mayor perfil gestionado, entre más de 60 cuentas atendidas", "st2": "seguidores sumados hoy en los 9 perfiles médicos gestionados en Agência Lente", "st3": "publicaciones y reels publicados en mi etapa en Empodera y Graviola", "st4b": "Inmediata", "st4": "disponibilidad para empezar, remoto o en Río de Janeiro, en el área desde 2020", "idxh": "Los <em>casos</em>", "idxnote": "Marketing médico, impacto social, cultura, entretenimiento y energía. En cada caso, las piezas reales, la propuesta de cada tema y los números públicos del período.", "idx1n": "Marketing médico", "idx1s": "Agência Lente", "idx1f": "9 perfiles gestionados", "idxjps": "Proyecto separado · Especialista en Medios Digitales Pleno", "idxjpf": "5 cuentas gestionadas", "jpspec": "Proyecto separado · 6 meses", "jprole": "Especialista en Medios Digitales Pleno", "jpaccounts": "cuentas gestionadas", "jpline": "Un trabajo separado de Agência Lente, como consta en mi currículum: en JP Idea gestioné cinco cuentas, con copy y guiones en portugués e inglés, incluida MedStation, una clínica en Estados Unidos orientada al brasileño en el exterior.", "idx2s": "Impacto social a través del deporte", "idx3s": "Cultura y leyes de incentivo fiscal", "idx4s": "Energía solar · comunicación B2B", "idx5n": "Video: grabación y edición", "idx5s": "Cobertura de eventos, testimonios y reels", "idx5f": "9 videos para ver en este sitio", "idx6n": "Identidad de marca", "idx6f": "Logo y aplicaciones de marca", "casesh": "Casos, <em>pieza a pieza</em>", "casesnote": "Todas las piezas se muestran en el mismo tamaño y en su formato original. Debajo de cada una encontrarás el tema, la idea detrás y, cuando son públicas, las cifras.", "medline": "En Agência Lente, perfiles médicos para público de altos ingresos (A y AA) en Brasil: posicionamiento, pauta, temas, portadas, carruseles y copy, del brief a la publicación. Cada tema nace de una inquietud real y ocupa un lugar en el embudo: atraer, generar consideración y conducir a la decisión, respetando las reglas de la publicidad médica.", "fall": "Todas", "fderm": "Dermatología", "fvasc": "Cirugía vascular", "fpedia": "Pediatría", "sp1t": "Cirugía bariátrica", "sp1p": "Contenido para todo el proceso de investigación que hace el paciente antes de elegir cirujano.", "sp2t": "Cirugía plástica", "sp2p": "Deseo y autoestima tratados con criterio, sin prometer resultados.", "sp3t": "Dermatología del cuero cabelludo", "sp3p": "La tricología y la terapia capilar, posicionadas como la especialidad médica que son.", "sp4t": "Oftalmología", "sp4p": "Inquietudes sobre la visión convertidas en contenido educativo y claro.", "sp5t": "Clínicas", "sp5p": "Una presencia digital constante, a la altura de la clínica y de sus pacientes.", "empline": "Estrategia, copy, guiones y video para los proyectos de Empodera, una organización sin fines de lucro que usa el deporte para promover los derechos de niñas y mujeres. Trabajo la comunicación de impacto social con el mismo rigor que cualquier marca: contenidos pensados para cada territorio, testimonios con guion y datos de impacto convertidos en una historia clara y convincente.", "pressk": "Prensa y reconocimiento", "pressh": "Pretas em Campo en <em>Globo Comunidade</em>", "pressp1": "El proyecto fue nota de <b>Globo Comunidade, en G1 y TV Globo</b>, que contó cómo unas 130 niñas de Santa Cruz, Pedra de Guaratiba e Ilha do Governador aprenden fútbol, liderazgo, autoestima y sus derechos. El reel que anunció la nota sumó <b>667 me gusta y 38 comentarios</b>, el mejor desempeño de esta selección.", "pressp2": "Empodera también colidera <b>Equal Play Effect Brazil</b>, una iniciativa de <b>FIFA Women's Football y Common Goal</b> rumbo a la Copa Mundial Femenina de la FIFA 2027, que reúne a 15 organizaciones de fútbol para el bien en todo Brasil.", "pressl1": "Ver el reel de la nota ↗", "pressl2": "Equal Play Effect Brazil ↗", "empdetail": "<b>Futuros Seguros:</b> 21 publicaciones y 3.113 me gusta. <b>Pretas em Campo:</b> 17 publicaciones y 2.964 me gusta en el conjunto revisado. Son las cifras públicas de las publicaciones de ese período, verificadas en diciembre de 2026. Las visualizaciones y el alcance no son públicos, por eso no están incluidos.", "gravline": "Estrategia de contenidos y presencia digital para una productora cultural con 15 años de trayectoria y proyectos financiados mediante leyes brasileñas de incentivo a la cultura. El contenido combina detrás de escena, territorio y datos de investigación, y siempre pone el proyecto por delante de la foto del evento.", "gravk": "Resultados del proyecto", "gravh": "Guardiões da Natureza, <em>en cifras</em>", "gravp1": "En agosto de 2025 el proyecto recorrió <b>cuatro ciudades de Pará</b> (Marabá, Parauapebas, Belém y Ananindeua), con talleres y presentaciones gratuitas en teatros, plazas y escuelas públicas. El reel de cierre lo resume: <b>más de 3.000 personas alcanzadas, 1.801 estudiantes</b> participantes y compensación de emisiones de carbono.", "gravp2": "Presentado por el <b>Ministerio de Cultura y el Instituto Cultural Vale</b> a través de la Ley Federal de Incentivo a la Cultura de Brasil, con el patrocinio de Itaú Unibanco. En Vivências Musicais, la edición 2025 reunió a <b>40 participantes con discapacidad en 30 encuentros</b> con APAE Niterói.", "gravl1": "Ver el reel de resultados ↗", "gravl2": "Página del proyecto ↗", "solline": "Comunicación B2B para una plataforma de gestión para instaladores solares: contenido que ayuda al instalador a vender, explica la regulación del sector en lenguaje simple y convierte los hitos de la empresa en prueba social. Redes sociales, diseño, gestión de comunidad, CRM y email marketing.", "vidh": "Video: grabación y <em>edición</em>", "vidnote": "Grabación y edición mías, del evento al corte final. Los videos se reproducen aquí mismo, sin ir a Instagram: haz clic en un video para oírlo con sonido y clic otra vez para pausar.", "idh": "Marcas a las que ayudé a <em>dar vida</em>", "idnote": "Identidad de marca, con cada logo en una tarjeta y las aplicaciones reales de la marca justo debajo.", "metk": "Cómo trabajo", "meth": "Primero la estrategia, <em>después la pieza.</em>", "metp": "Ya sea una clínica para público de altos ingresos, un proyecto de impacto social o una plataforma B2B, el proceso es el mismo: entender al público y el objetivo, planificar el contenido, producirlo bien y medir lo que las cifras disponibles realmente muestran. Sin promesas milagrosas y sin maquillar las métricas.", "ms1t": "Investigación y diagnóstico", "ms1p": "Público, competencia, perfil actual y objetivos del proyecto, todo definido antes de empezar a crear.", "ms2t": "Planificación de contenidos", "ms2p": "Pilares de contenido, calendario editorial y una función clara para cada tema dentro del embudo.", "ms3t": "Producción", "ms3p": "Copy, portadas, carruseles, guiones y video, todo con una misma voz.", "ms4t": "Medición de resultados", "ms4p": "Sigo las métricas públicas y ajusto el contenido según lo que la gente realmente responde.", "svch": "Lo que <em>hago</em>", "svcnote": "Para marcas, clínicas, proyectos y negocios locales que quieren una presencia digital con estrategia, no solo publicaciones bonitas.", "tlh": "Mi experiencia <em>en resumen</em>", "tlnote": "Formación en Publicidad por la Universidade Veiga de Almeida; trabajo en comunicación y redes sociales desde 2020.", "proch": "De la primera conversación al <em>trabajo publicado</em>", "procnote": "Conversamos sobre el proyecto, te envío una propuesta cerrada (con factura incluida) y después produzco el trabajo y te mantengo al tanto.", "brieflead": "Disponibilidad inmediata para trabajo remoto o presencial en Río de Janeiro, incluida grabación y cobertura. Social media, estrategia de contenido, copy y guiones en portugués e inglés.", "brieft": "Cuéntame qué necesitas en 20 segundos", "briefs": "Elige algunas opciones, agrega una línea sobre el proyecto y lo recibo todo por WhatsApp.", "briefq1": "¿Qué necesitas?", "briefq2": "¿Para cuándo lo necesitas?", "briefq3": "Sobre el proyecto", "briefsend": "Enviarlo por WhatsApp", "chip2": "Estrategia de contenido", "chip3": "Copywriting y guiones", "chip4": "Identidad de marca", "chip6": "Diseño y video", "chip7": "Un sitio web para mi negocio", "chip8": "Contenido integral", "chipp1": "Es urgente", "chipp2": "Este mes", "chipp3": "Todavía estoy planificando", "faqh": "Antes de <em>escribirme</em>", "aboutk": "Sobre mí", "abouth": "Vinicius Martins, <em>estratega creativo</em> y estratega de contenido.", "aboutp1": "Formado en Publicidad por la Universidade Veiga de Almeida, trabajo con redes sociales y contenido desde 2020. Gestioné cuentas grandes, incluido un perfil con más de 700 mil seguidores, en marketing médico, abogacía, cultura, entretenimiento e impacto social, siempre con planificación estratégica antes que la pieza.", "aboutp2": "Tengo disponibilidad inmediata para trabajo remoto o presencial en Río de Janeiro, incluida grabación y cobertura. También atiendo proyectos con CNPJ y emisión de factura.", "aboutcta": "Escríbeme por WhatsApp", "finalh": "¿Buscas un social media para <em>tu equipo?</em>", "finalp": "Disponibilidad inmediata, remoto o en Río de Janeiro. Social media, estrategia de contenido, copy, guiones y video, con casos y números en esta página.", "finalcta": "Empezar la conversación ↗", "foot1": "Seguidores verificados en diciembre de 2026: son los números de hoy de cada perfil y no representan crecimiento atribuido al período. Me gusta y comentarios son los números públicos de los posts publicados mientras trabajé en cada cuenta. Piezas médicas de Agência Lente, de noviembre de 2021 a junio de 2023, y perfil de MedStation gestionado en JP Idea.", "foot2": "trabajo remoto desde Brasil", "svc1t": "Gestión de redes sociales", "svc1p": "Gestión diaria de cuentas, con calendario de contenidos y publicación constante.", "svc2t": "Estrategia de contenido", "svc2p": "Pilares de contenido, tono de voz y calendario editorial según tus objetivos.", "svc3t": "Copywriting y guiones", "svc3p": "Textos, campañas y guiones en portugués e inglés.", "svc4t": "Diseño para redes sociales", "svc4p": "Publicaciones, carruseles e historias con una identidad visual consistente.", "svc5t": "Video y storymaking", "svc5p": "Grabación en el lugar, guion listo antes de grabar y edición lista para publicar.", "svc6t": "Identidad de marca", "svc6p": "Logo, variaciones, colores, tipografía y aplicaciones de marca.", "svc7t": "Google Ads", "svc7p": "Campañas en Google para llegar a quienes ya están buscando comprar.", "svc8t": "Analytics e informes", "svc8p": "Cifras claras e informes para decidir con datos, no a ciegas.", "svc9t": "Sitios web para negocios locales", "svc9p": "Una página simple con tus servicios, fotos, mapa, horarios y botón de WhatsApp.", "tl1d": "may. 2024 a jun. 2026", "tl1t": "Analista de Comunicación y Contenido", "tl1p": "Comunicación para Empodera y Graviola: estrategia de contenido, redes sociales, video y presencia digital de sus proyectos.", "tl2d": "6 meses", "tl2t": "Especialista de Medios Digitales Semi Senior", "tl2p": "Gestioné cinco cuentas, incluida MedStation, en Estados Unidos, con copy y guiones en portugués e inglés.", "tl3d": "jun. 2023 a jun. 2024", "tl3t": "Social Media y Diseñador Gráfico", "tl3p": "Contenido B2B para instaladores solares, además de diseño, gestión de comunidad, CRM y email marketing.", "tl4d": "2022", "tl4t": "Analista de Medios Digitales Jr.", "tl4p": "Marketing político: campañas, escucha social y análisis de tendencias.", "tl5d": "2020 a 2022", "tl5t": "Gerente de Cuentas", "tl5p": "Marketing médico para público de altos ingresos (A y AA): planificación de contenidos, copy, portadas y gestión de cuentas.", "faq1q": "¿Cómo pido un presupuesto?", "faq1a": "Escríbeme por WhatsApp y cuéntame el proyecto. Te respondo con alcance y plazos, sin compromiso.", "faq2q": "¿Cuánto tarda? ¿Podemos empezar mañana?", "faq2a": "Una jornada de grabación es lo más rápido de agendar. Para todo lo demás, los plazos quedan definidos en la propuesta antes de empezar.", "faq3q": "¿Grabas en mi negocio?", "faq3a": "Sí, en tu espacio o evento en Río de Janeiro. Llego con el guion listo y cubro las historias el mismo día.", "faq4q": "¿Haces sitios web?", "faq4a": "Sí: una página simple con tus servicios, fotos, mapa, horarios y botón de WhatsApp.", "faq5q": "¿Diseñas identidades de marca?", "faq5a": "Sí: logo, variaciones, colores, tipografía y aplicaciones. Puedes ver Space Motors y Silas EV en esta página.", "faq6q": "¿Ofreces gestión mensual de Instagram?", "faq6a": "Sí: calendario de contenidos, diseño, textos, guiones, publicación y métricas, con el alcance definido desde la propuesta.", "faq7q": "¿Puedes emitir factura?", "faq7a": "Sí. Facturo a través de mi empresa registrada en todos los proyectos.", "faq8q": "¿Dónde trabajas?", "faq8a": "Las grabaciones, la cobertura de eventos y el storymaking son presenciales en Río de Janeiro. Los sitios web, la identidad de marca, el contenido y la gestión de redes son remotos, para clientes de todo Brasil y del exterior.", "st2b": "1,67 millones", "followtoday": "seguidores hoy", "followtotal": "seguidores en total hoy", "viewig": "Ver en Instagram ↗", "idx2f": "144 publicaciones y reels", "idx3f": "224 publicaciones y reels", "idx4f": "11.159 seguidores hoy", "soundon": "Activar el sonido", "tag1": "Marketing médico", "tag2": "Abogacía", "tag3": "Cultura", "tag4": "Entretenimiento", "tag5": "Impacto social", "tagavail": "Disponibilidad inmediata · remoto o Río de Janeiro", "fclin": "Clínica (EE. UU.)"}};
+(function(){
+  var lang='pt';
+  var orig={};
+  document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(function(el){
+    var k=el.getAttribute('data-i18n')||el.getAttribute('data-i18n-html');
+    orig[k]=el.innerHTML;
+  });
+  function setLang(l){
+    lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-lang')===l?'true':'false');});
+    document.documentElement.lang = l==='pt'?'pt-BR':l;
+    document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(function(el){
+      var k=el.getAttribute('data-i18n')||el.getAttribute('data-i18n-html');
+      if(l==='pt') el.innerHTML=orig[k];
+      else if(I18N[l] && I18N[l][k]) el.innerHTML=I18N[l][k];
+    });
+    document.querySelectorAll('.follow b,.numb b').forEach(function(el){
+      if(!el.dataset.num) el.dataset.num=el.textContent;
+      if(/^\d{1,3}(\.\d{3})+$/.test(el.dataset.num)) el.textContent = l==='en' ? el.dataset.num.replace(/\./g,',') : el.dataset.num;
+    });
+    var ph={pt:'Ex.: tenho uma clínica e quero planejamento e conteúdo para captar pacientes',en:'E.g. I run a clinic and I need a content strategy to bring in new patients',es:'Ej.: tengo una clínica y necesito estrategia y contenido para captar pacientes'};
+    document.getElementById('briefText').placeholder=ph[l];
+    document.querySelectorAll('.sound').forEach(function(b){ b.textContent = b.getAttribute('aria-pressed')==='true' ? SOUND[l].off : SOUND[l].on; });
+  }
+  var SOUND={pt:{on:'Ouvir com som',off:'Silenciar'},en:{on:'Turn sound on',off:'Mute'},es:{on:'Activar el sonido',off:'Silenciar'}};
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var next=b.getAttribute('data-lang');
+      if(next===lang) return;
+      setLang(next);
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelector('main').animate){
+        document.querySelector('main').animate([{opacity:.35},{opacity:1}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'});
+      }
+    });
+  });
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Medical specialty filter
+  var fbtns=document.querySelectorAll('.filters button');
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      fbtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-filter');
+      var shown=[];
+      document.querySelectorAll('#medico .case.med').forEach(function(c){
+        c.hidden = !(f==='all' || c.getAttribute('data-cat')===f);
+        if(!c.hidden) shown.push(c);
+      });
+      if(!reduce && shown.length && shown[0].animate){
+        shown.forEach(function(c,i){
+          c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:420,delay:Math.min(i,5)*45,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'});
+        });
+      }
+    });
+  });
+  // Videos: autoplay muted in view, sound toggle
+  var vids=document.querySelectorAll('.phone video');
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ en.target.play().catch(function(){}); }
+        else en.target.pause();
+      });
+    },{threshold:.45});
+    vids.forEach(function(v){io.observe(v);});
+  }
+  function muteAll(){
+    vids.forEach(function(x){x.muted=true;});
+    document.querySelectorAll('.sound').forEach(function(x){x.setAttribute('aria-pressed','false');x.textContent=SOUND[lang].on;});
+  }
+  function playWithSound(v){
+    muteAll();
+    v.muted=false; v.play().catch(function(){});
+    var btn=v.parentElement.querySelector('.sound');
+    if(btn){ btn.setAttribute('aria-pressed','true'); btn.textContent=SOUND[lang].off; }
+  }
+  document.querySelectorAll('.sound').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var v=btn.parentElement.querySelector('video');
+      if(v.muted) playWithSound(v); else muteAll();
+    });
+  });
+  vids.forEach(function(v){
+    v.addEventListener('click',function(){
+      if(v.paused || v.muted) playWithSound(v);
+      else v.pause();
+    });
+  });
+  // Featured covers: one at a time, auto-advancing, swipe/drag to pass
+  var fbox=document.querySelector('.featured');
+  var ftrack=fbox ? fbox.querySelector('.feat-track') : null;
+  var fview=fbox ? fbox.querySelector('.feat-viewport') : null;
+  var freal=ftrack ? Array.prototype.slice.call(ftrack.children) : [];
+  if(freal.length>1){
+    var fn=freal.length;
+    // Clones at both ends so the loop keeps passing in the same direction
+    function makeClone(src,realIdx){
+      var c=src.cloneNode(true);
+      c.classList.remove('is-active');
+      c.setAttribute('aria-hidden','true');
+      c.setAttribute('tabindex','-1');
+      c.setAttribute('data-real',realIdx);
+      return c;
+    }
+    freal.forEach(function(f,j){ f.setAttribute('data-real',j); });
+    ftrack.insertBefore(makeClone(freal[fn-1],fn-1),freal[0]);
+    ftrack.appendChild(makeClone(freal[0],0));
+    var fslides=Array.prototype.slice.call(ftrack.children);
+    var fdots=Array.prototype.slice.call(fbox.querySelectorAll('.feat-dots button'));
+    var fpos=1, ftimer=null, fdragging=false, fsuppressClick=0;
+    var fhover=false, ffocus=false, fvisible=true;
+    function frealIdx(){ return ((fpos-1)%fn+fn)%fn; }
+    function frender(drag,animate){
+      drag=drag||0;
+      ftrack.classList.toggle('no-anim',animate===false);
+      var cur=frealIdx();
+      fslides.forEach(function(f,i){
+        f.classList.toggle('is-active', +f.getAttribute('data-real')===cur);
+        if(i===fpos){ f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); }
+        else { f.setAttribute('aria-hidden','true'); f.setAttribute('tabindex','-1'); }
+      });
+      fdots.forEach(function(d,j){ d.setAttribute('aria-current', j===cur?'true':'false'); });
+      var s=fslides[fpos];
+      var x=(fview.clientWidth-s.offsetWidth)/2-s.offsetLeft+drag;
+      ftrack.style.transform='translate3d('+x+'px,0,0)';
+      if(animate===false){ void ftrack.offsetWidth; ftrack.classList.remove('no-anim'); }
+    }
+    function fnormalize(){
+      if(fpos===0){ fpos=fn; frender(0,false); }
+      else if(fpos===fn+1){ fpos=1; frender(0,false); }
+    }
+    function fgo(delta,manual){
+      fnormalize();
+      fpos+=delta;
+      frender(0,true);
+      frestart(manual?5200:3400);
+    }
+    function fgoTo(realIdx){
+      fnormalize();
+      var cur=frealIdx();
+      if(realIdx===cur){ frender(0,true); return; }
+      // Take the shorter way around, using the clones when wrapping
+      var fwd=(realIdx-cur+fn)%fn, back=(cur-realIdx+fn)%fn;
+      fpos+= fwd<=back ? fwd : -back;
+      if(fpos<0) fpos=0;
+      if(fpos>fn+1) fpos=fn+1;
+      frender(0,true);
+      frestart(5200);
+    }
+    function frestart(delay){
+      if(ftimer) clearTimeout(ftimer);
+      if(reduce || fhover || ffocus || !fvisible) return;
+      ftimer=setTimeout(function(){
+        if(!fdragging && !document.hidden) fgo(1);
+        else frestart(1200);
+      },delay||3400);
+    }
+    fbox.addEventListener('pointerenter',function(ev){ if(ev.pointerType==='mouse'){ fhover=true; frestart(); } });
+    fbox.addEventListener('pointerleave',function(ev){ if(ev.pointerType==='mouse'){ fhover=false; frestart(1800); } });
+    fbox.addEventListener('focusin',function(ev){ try{ ffocus=ev.target.matches(':focus-visible'); }catch(e){ ffocus=true; } frestart(); });
+    fbox.addEventListener('focusout',function(){ ffocus=false; frestart(1800); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        fvisible=es[0].isIntersecting;
+        frestart(fvisible?1600:0);
+      },{threshold:.25}).observe(fbox);
+    }
+    ftrack.addEventListener('transitionend',function(ev){
+      if(ev.propertyName==='transform') fnormalize();
+    });
+    fbox.querySelector('.feat-btn.prev').addEventListener('click',function(){ fgo(-1,true); });
+    fbox.querySelector('.feat-btn.next').addEventListener('click',function(){ fgo(1,true); });
+    fdots.forEach(function(d,j){ d.addEventListener('click',function(){ fgoTo(j); }); });
+    fslides.forEach(function(f){
+      f.addEventListener('focus',function(){
+        if(f.getAttribute('aria-hidden')==='true') return;
+        fgoTo(+f.getAttribute('data-real'));
+      });
+      f.addEventListener('click',function(ev){
+        if(Date.now()<fsuppressClick){ ev.preventDefault(); return; }
+        var idx=+f.getAttribute('data-real');
+        if(idx!==frealIdx()){ ev.preventDefault(); fgoTo(idx); }
+      });
+    });
+    fbox.addEventListener('keydown',function(ev){
+      if(ev.key==='ArrowLeft'){ ev.preventDefault(); fgo(-1,true); }
+      else if(ev.key==='ArrowRight'){ ev.preventDefault(); fgo(1,true); }
+    });
+    // Swipe / drag: follows the finger, snaps to the next or previous cover
+    var fstartX=0, fstartY=0, fdx=0, fpointerId=null, fmoved=false, fsamples=[];
+    fview.addEventListener('dragstart',function(ev){ ev.preventDefault(); });
+    fview.addEventListener('pointerdown',function(ev){
+      if(fpointerId!==null) return;
+      fnormalize();
+      fpointerId=ev.pointerId; fstartX=ev.clientX; fstartY=ev.clientY; fdx=0; fmoved=false;
+      fsamples=[{t:performance.now(),x:ev.clientX}];
+    });
+    fview.addEventListener('pointermove',function(ev){
+      if(ev.pointerId!==fpointerId) return;
+      var dx=ev.clientX-fstartX, dy=ev.clientY-fstartY;
+      if(!fmoved){
+        if(Math.abs(dx)<8) return;
+        if(Math.abs(dy)>Math.abs(dx)){ fpointerId=null; return; }
+        fmoved=true; fdragging=true;
+        fbox.classList.add('dragging');
+        try{ fview.setPointerCapture(ev.pointerId); }catch(e){}
+      }
+      fdx=dx;
+      fsamples.push({t:performance.now(),x:ev.clientX});
+      if(fsamples.length>6) fsamples.shift();
+      frender(fdx,true);
+      // The covers trade size and opacity with the finger, so the pass
+      // is already half done visually when the snap takes over.
+      var step=fslides[fpos].offsetWidth+18;
+      var frac=Math.min(Math.abs(fdx)/step,1);
+      var nb=fslides[fpos+(fdx<0?1:-1)];
+      var cur=fslides[fpos];
+      function mix(el,from,to){
+        el.style.opacity=(from.o+(to.o-from.o)*frac).toFixed(3);
+        el.style.transform='scale('+(from.s+(to.s-from.s)*frac).toFixed(4)+') rotate('+(from.r+(to.r-from.r)*frac).toFixed(3)+'deg)';
+      }
+      var curRot=(fpos%2===1)?1.4:-1.4;
+      mix(cur,{o:1,s:1,r:0},{o:.45,s:.93,r:curRot});
+      if(nb){
+        var nbIdx=fpos+(fdx<0?1:-1);
+        var nbRot=(nbIdx%2===1)?1.4:-1.4;
+        mix(nb,{o:.45,s:.93,r:nbRot},{o:1,s:1,r:0});
+      }
+    });
+    function fendDrag(ev){
+      if(ev.pointerId!==fpointerId) return;
+      fpointerId=null;
+      if(!fmoved) return;
+      fdragging=false;
+      fbox.classList.remove('dragging');
+      fsuppressClick=Date.now()+400;
+      fslides.forEach(function(f){ f.style.opacity=''; f.style.transform=''; });
+      // A quick flick counts even when it is short: decide on velocity too.
+      var vx=0;
+      if(fsamples.length>1){
+        var a=fsamples[0], b=fsamples[fsamples.length-1];
+        if(b.t>a.t) vx=(b.x-a.x)/(b.t-a.t);
+      }
+      if(fdx<=-48 || (vx<=-0.45 && fdx<=-12)) fgo(1,true);
+      else if(fdx>=48 || (vx>=0.45 && fdx>=12)) fgo(-1,true);
+      else { frender(0,true); frestart(5200); }
+      fdx=0; fmoved=false; fsamples=[];
+    }
+    fview.addEventListener('pointerup',fendDrag);
+    fview.addEventListener('pointercancel',fendDrag);
+    window.addEventListener('resize',function(){ frender(0,false); });
+    frender(0,false);
+    frestart();
+  }
+  // Header gains its shadow only once the page moves
+  var topbar=document.querySelector('.top');
+  function onScroll(){ topbar.classList.toggle('scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  // FAQ: the answer unfolds instead of snapping open
+  if(!reduce){
+    document.querySelectorAll('details').forEach(function(d){
+      var sum=d.querySelector('summary'), body=d.querySelector('p');
+      if(!sum||!body||!body.animate) return;
+      sum.addEventListener('click',function(ev){
+        ev.preventDefault();
+        if(d.open){
+          var h=body.offsetHeight;
+          body.style.overflow='hidden';
+          var anim=body.animate([{height:h+'px',opacity:1,marginBottom:'18px'},{height:'0px',opacity:0,marginBottom:'0px'}],
+            {duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
+          anim.onfinish=function(){ d.open=false; body.style.overflow=''; };
+        }else{
+          d.open=true;
+          var h2=body.offsetHeight;
+          body.style.overflow='hidden';
+          var anim2=body.animate([{height:'0px',opacity:0,marginBottom:'0px'},{height:h2+'px',opacity:1,marginBottom:'18px'}],
+            {duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
+          anim2.onfinish=function(){ body.style.overflow=''; };
+        }
+      });
+    });
+  }
+  // Brief builder to WhatsApp
+  function chipGroup(id,multi){
+    var box=document.getElementById(id);
+    box.addEventListener('click',function(ev){
+      var b=ev.target.closest('.chip'); if(!b) return;
+      if(multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true');
+      else { box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); }
+    });
+  }
+  chipGroup('svcChips',true); chipGroup('prazoChips',false);
+  function selected(id){
+    return Array.prototype.slice.call(document.querySelectorAll('#'+id+' .chip[aria-pressed="true"]')).map(function(c){return c.textContent.trim();});
+  }
+  document.getElementById('briefForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var svc=selected('svcChips').join(', ');
+    var prazo=selected('prazoChips').join(', ');
+    var txt=document.getElementById('briefText').value.trim();
+    var M={pt:['Olá, Vinicius! Vi seu portfólio e quero um orçamento. Preciso de: ','. Prazo: ','. Sobre o projeto: '],en:["Hi Vinicius! I saw your portfolio and I'd like a quote. I need: ",'. Timeline: ','. About the project: '],es:['Hola, Vinicius. Vi tu portafolio y quiero un presupuesto. Necesito: ','. Plazo: ','. Sobre el proyecto: ']}[lang];
+    var msg=M[0]+svc+M[1]+prazo+'.'+(txt?M[2]+txt:'');
+    window.open('https://wa.me/5521990075829?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
